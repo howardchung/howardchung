@@ -1,6 +1,10 @@
 import puppeteer, { type Browser } from "puppeteer";
 import { existsSync } from "node:fs";
 
+const AUTH_HOST = "chatbridge.howardchung.net";
+const authUsername = process.env.AUTH_USERNAME;
+const authPassword = process.env.AUTH_PASSWORD;
+
 const githubData = await fetch(
   "https://api.github.com/users/howardchung/repos?per_page=100",
 );
@@ -32,6 +36,19 @@ try {
       });
       const page = await browser.newPage();
       try {
+        if (new URL(picUrl).hostname === AUTH_HOST) {
+          if (authUsername && authPassword) {
+            await page.authenticate({
+              username: authUsername,
+              password: authPassword,
+            });
+          } else {
+            console.warn(
+              "skipping auth for %s: set AUTH_USERNAME and AUTH_PASSWORD",
+              AUTH_HOST,
+            );
+          }
+        }
         await page.setViewport({ width: 1280, height: 800, deviceScaleFactor: 2 });
         await page.emulateMediaFeatures([
           { name: "prefers-color-scheme", value: "dark" },

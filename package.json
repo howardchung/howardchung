@@ -8,12 +8,12 @@
     "build": "npm run resume && vite build",
     "preview": "vite preview",
     "resume": "node --experimental-strip-types resume.ts",
-    "capture": "sudo node capture.ts",
+    "capture": "node capture.ts",
     "prettier": "npx prettier --write ."
   },
   "dependencies": {
     "pdfmake": "^0.3.14",
-    "puppeteer": "^25.17.0"
+    "puppeteer": "^26.1.0"
   },
   "devDependencies": {
     "@types/pdfmake": "^0.3.3",
