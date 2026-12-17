@@ -200,8 +200,8 @@ const App = () => {
     skills: data.skills,
   };
   return (
-    <div data-theme="dark" className="columns is-multiline">
-      <div className="column is-half-tablet is-one-quarter-widescreen">
+    <div data-theme="dark" className="columns">
+      <div className="column">
         <div style={{ padding: "10px" }}>
           <p className="title">{data.full_name}</p>
           <p className="subtitle">{data.occupation}</p>
@@ -245,8 +245,15 @@ const App = () => {
             {data.bio}
           </pre>
         </div>
+        <div style={{ padding: "10px" }}>
+          <p className="title">{data.json.title}</p>
+          <p className="subtitle">{data.json.subtitle}</p>
+          <div>
+            <pre>{JSON.stringify(json, null, 2)}</pre>
+          </div>
+        </div>
       </div>
-      <div className="column is-half-tablet is-one-quarter-widescreen">
+      <div className="column">
         <div style={{ padding: "10px" }}>
           <p className="title">{data.projects.title}</p>
           <p className="subtitle">{data.projects.subtitle}</p>
@@ -311,7 +318,7 @@ const App = () => {
         </div>
       </div>
       {data.trips && (
-        <div className="column is-half-tablet is-one-quarter-widescreen">
+        <div className="column">
           <div style={{ padding: "10px" }}>
             <p className="title">{data.trips.title}</p>
             <p className="subtitle">{data.trips.subtitle}</p>
@@ -400,15 +407,6 @@ const App = () => {
           </div>
         </div>
       )}
-      <div className="column is-half-tablet is-one-quarter-widescreen">
-        <div style={{ padding: "10px" }}>
-          <p className="title">{data.json.title}</p>
-          <p className="subtitle">{data.json.subtitle}</p>
-          <div>
-            <pre>{JSON.stringify(json, null, 2)}</pre>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };
