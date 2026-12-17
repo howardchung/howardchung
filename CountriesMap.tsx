@@ -79,6 +79,7 @@ export const CountriesMap: React.FC<{
     visited?: string;
     note?: string;
   } | null>(null);
+  const [isTableExpanded, setIsTableExpanded] = useState(false);
 
   const { countries, projection, pathGenerator } = useMemo(() => {
     const topology = worldData as unknown as Topology<{
@@ -214,6 +215,112 @@ export const CountriesMap: React.FC<{
           </span>
         )}
       </div>
+      {visitedCountries.length > 0 && (
+        <div
+          style={{
+            marginTop: "8px",
+            borderTop: "1px solid #242933",
+            paddingTop: "6px",
+          }}
+        >
+          <button
+            type="button"
+            aria-expanded={isTableExpanded}
+            onClick={() => setIsTableExpanded((prev) => !prev)}
+            style={{
+              width: "100%",
+              background: "transparent",
+              border: "none",
+              color: "inherit",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "4px 6px",
+              fontSize: "0.8rem",
+              opacity: 0.85,
+            }}
+          >
+            <span>
+              {isTableExpanded ? "Hide" : "Show"} visited countries (
+              {visitedCountries.length})
+            </span>
+            <i
+              className={`fa-solid ${
+                isTableExpanded ? "fa-chevron-up" : "fa-chevron-down"
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+          {isTableExpanded && (
+            <div style={{ marginTop: "6px", overflowX: "auto" }}>
+              <table
+                className="table is-fullwidth is-narrow"
+                style={{
+                  backgroundColor: "transparent",
+                  fontSize: "0.8rem",
+                  marginBottom: 0,
+                }}
+              >
+                <thead>
+                  <tr>
+                    <th style={{ borderColor: "#242933" }}>Country</th>
+                    <th
+                      style={{
+                        borderColor: "#242933",
+                        textAlign: "right",
+                      }}
+                    >
+                      Date Visited
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visitedCountries.map((c) => {
+                    const isHovered = hovered?.name === c.name;
+                    return (
+                      <tr
+                        key={`${c.name}-${c.visited}`}
+                        onMouseEnter={() =>
+                          setHovered({
+                            name: c.name,
+                            visited: c.visited,
+                            note: c.note,
+                          })
+                        }
+                        onMouseLeave={() => setHovered(null)}
+                        style={{
+                          backgroundColor: isHovered
+                            ? "rgba(0, 209, 178, 0.12)"
+                            : "transparent",
+                          transition: "background-color 120ms ease",
+                        }}
+                      >
+                        <td style={{ borderColor: "#1a1f27" }}>
+                          {c.name}
+                          {c.note && (
+                            <span style={{ opacity: 0.65 }}> ({c.note})</span>
+                          )}
+                        </td>
+                        <td
+                          style={{
+                            borderColor: "#1a1f27",
+                            textAlign: "right",
+                            fontVariantNumeric: "tabular-nums",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {c.visited}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };
