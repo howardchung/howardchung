@@ -8,8 +8,13 @@
   "right_handed": true,
   "shoe_size": 11,
   "birth_time": "1993-01-05T01:54:00.000+08:00",
-  "birth_location": [22.309289, 114.174459],
-  "languages": ["en"],
+  "birth_location": [
+    22.309289,
+    114.174459
+  ],
+  "languages": [
+    "en"
+  ],
   "activities": [
     "programming",
     "traveling",
@@ -85,6 +90,1138 @@
   "projects": {
     "title": "Projects",
     "subtitle": "Things I've made"
+  },
+  "trips": {
+    "title": "Trips",
+    "subtitle": "Places I've been",
+    "content": [
+      {
+        "name": "Around the World in Twenty Days",
+        "year": 2026,
+        "month": 8,
+        "description": "A whirlwind westward circumnavigation of the globe in twenty days: American Samoa, Samoa, Australia, Singapore, Qatar, Italy, Vatican City, and Shenandoah/New River Gorge NPs."
+      },
+      {
+        "name": "Alaska Pt. 2",
+        "year": 2026,
+        "month": 8,
+        "description": "Alaska's last 4 parks: Katmai, Lake Clark, Kobuk Valley, and Gates of the Arctic."
+      },
+      {
+        "name": "Rio De Janeiro",
+        "year": 2026,
+        "month": 7,
+        "description": "Trip to Rio de Janeiro, Brazil."
+      },
+      {
+        "name": "Europe Pt. 2",
+        "year": 2026,
+        "month": 3,
+        "description": "Second trip exploring Europe: Belgium, The Netherlands, Germany, and Luxembourg."
+      },
+      {
+        "name": "The Bahamas",
+        "year": 2025,
+        "month": 12,
+        "description": "Island getaway to the Bahamas, plus Mammoth Cave and Hot Springs."
+      },
+      {
+        "name": "Iceland/Scotland",
+        "year": 2025,
+        "month": 9,
+        "description": "Exploring Iceland and Scotland."
+      },
+      {
+        "name": "The Southeast Parks",
+        "year": 2025,
+        "month": 9,
+        "description": "Visiting national parks across the US Southeast: Congaree and Great Smoky Mountains."
+      },
+      {
+        "name": "The Midwest Parks",
+        "year": 2025,
+        "month": 8,
+        "description": "Visiting parks across the US Midwest: Voyageurs, Isle Royale, and Painted Rocks."
+      },
+      {
+        "name": "Europe Pt. 1",
+        "year": 2025,
+        "month": 2,
+        "description": "First trip exploring Europe: Spain and France."
+      },
+      {
+        "name": "Alaska Pt. 1",
+        "year": 2024,
+        "month": 8,
+        "description": "Cruise to Glacier Bay, plus Wrangell-St. Elias, Denali, Kenai Fjords."
+      },
+      {
+        "name": "South Korea",
+        "year": 2024,
+        "month": 5,
+        "description": "Trip to South Korea."
+      },
+      {
+        "name": "Florida Parks",
+        "year": 2024,
+        "month": 2,
+        "description": "Dry Tortugas, Everglades, Biscayne, and the Virgin Islands."
+      },
+      {
+        "name": "Big Park Loop",
+        "year": 2023,
+        "month": 8,
+        "description": "Road trip looping through 14 national parks."
+      },
+      {
+        "name": "Mardi Gras",
+        "year": 2023,
+        "month": 2,
+        "description": "Trip to New Orleans for Mardi Gras."
+      },
+      {
+        "name": "Hawaii: The Big Island",
+        "year": 2023,
+        "month": 1,
+        "description": "Island trip to the Big Island of Hawaii, including Hawaii Volcanoes NP."
+      },
+      {
+        "name": "West Coast Down the 101",
+        "year": 2022,
+        "month": 6,
+        "description": "Road trip down US Route 101 along the West Coast, visiting 14 national parks."
+      },
+      {
+        "name": "Hawaii: Maui",
+        "year": 2022,
+        "month": 4,
+        "description": "Island trip to Maui, Hawaii, including Haleakala NP."
+      },
+      {
+        "name": "50 States in 50 Days",
+        "year": 2021,
+        "month": 8,
+        "description": "Visiting all 50 US states in 50 days, including 12 national parks."
+      }
+    ],
+    "parks": [
+      {
+        "name": "Canyonlands",
+        "state": "UT",
+        "visited": "8/19/2021",
+        "visuals": 10,
+        "vibes": 10,
+        "activities": 7,
+        "total": 27
+      },
+      {
+        "name": "Bryce Canyon",
+        "state": "UT",
+        "visited": "6/15/2022",
+        "visuals": 10,
+        "vibes": 9,
+        "activities": 8,
+        "total": 27
+      },
+      {
+        "name": "Yosemite",
+        "state": "CA",
+        "visited": "9/27/2021",
+        "visuals": 10,
+        "vibes": 9,
+        "activities": 7,
+        "total": 26
+      },
+      {
+        "name": "Zion",
+        "state": "UT",
+        "visited": "6/13/2022",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 9,
+        "total": 26
+      },
+      {
+        "name": "Glacier",
+        "state": "MT",
+        "visited": "8/11/2023",
+        "visuals": 9,
+        "vibes": 9,
+        "activities": 8,
+        "total": 26
+      },
+      {
+        "name": "North Cascades",
+        "state": "WA",
+        "visited": "10/5/2026",
+        "visuals": 10,
+        "vibes": 8,
+        "activities": 8,
+        "total": 26
+      },
+      {
+        "name": "Kings Canyon",
+        "state": "CA",
+        "visited": "6/17/2022",
+        "visuals": 10,
+        "vibes": 9,
+        "activities": 6,
+        "total": 25
+      },
+      {
+        "name": "Dry Tortugas",
+        "state": "FL",
+        "visited": "2/26/2024",
+        "boat": true,
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 8,
+        "total": 25
+      },
+      {
+        "name": "Yellowstone",
+        "state": "WY, MO, ID",
+        "visited": "8/17/2021",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Grand Teton",
+        "state": "WY",
+        "visited": "8/18/2021",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Arches",
+        "state": "UT",
+        "visited": "8/20/2021",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Grand Canyon",
+        "state": "AZ",
+        "visited": "6/16/2022",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Mount Rainier",
+        "state": "WA",
+        "visited": "6/20/2022",
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 8,
+        "total": 24
+      },
+      {
+        "name": "Mesa Verde",
+        "state": "CO",
+        "visited": "8/2/2023",
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 8,
+        "total": 24
+      },
+      {
+        "name": "Black Canyon of the Gunnison",
+        "state": "CO",
+        "visited": "8/3/2023",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Badlands",
+        "state": "SD",
+        "visited": "8/8/2023",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Kenai Fjords",
+        "state": "AK",
+        "visited": "8/23/2024",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Katmai",
+        "state": "AK",
+        "visited": "8/2/2026",
+        "flight": true,
+        "visuals": 6,
+        "vibes": 10,
+        "activities": 8,
+        "total": 24
+      },
+      {
+        "name": "Petrified Forest",
+        "state": "AZ",
+        "visited": "9/23/2021",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 6,
+        "total": 23
+      },
+      {
+        "name": "White Sands",
+        "state": "NM",
+        "visited": "7/28/2023",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 6,
+        "total": 23
+      },
+      {
+        "name": "Crater Lake",
+        "state": "OR",
+        "visited": "9/28/2021",
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 6,
+        "total": 22
+      },
+      {
+        "name": "Hawaii Volcanoes",
+        "state": "HI",
+        "visited": "1/19/2023",
+        "flight": true,
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 6,
+        "total": 22
+      },
+      {
+        "name": "Big Bend",
+        "state": "TX",
+        "visited": "7/30/2023",
+        "visuals": 8,
+        "vibes": 7,
+        "activities": 7,
+        "total": 22
+      },
+      {
+        "name": "New River Gorge",
+        "state": "WV",
+        "visited": "9/13/2026",
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 6,
+        "total": 22
+      },
+      {
+        "name": "Capitol Reef",
+        "state": "UT",
+        "visited": "6/14/2022",
+        "visuals": 8,
+        "vibes": 7,
+        "activities": 6,
+        "total": 21
+      },
+      {
+        "name": "Sequoia",
+        "state": "CA",
+        "visited": "6/17/2022",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 7,
+        "total": 21
+      },
+      {
+        "name": "Great Sand Dunes",
+        "state": "CO",
+        "visited": "8/4/2023",
+        "visuals": 7,
+        "vibes": 8,
+        "activities": 6,
+        "total": 21
+      },
+      {
+        "name": "Theodore Roosevelt",
+        "state": "ND",
+        "visited": "8/9/2023",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 7,
+        "total": 21
+      },
+      {
+        "name": "Wrangell - St. Elias",
+        "state": "AK",
+        "visited": "8/19/2024",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 7,
+        "total": 21
+      },
+      {
+        "name": "Carlsbad Caverns",
+        "state": "NM",
+        "visited": "7/29/2023",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 6,
+        "total": 20
+      },
+      {
+        "name": "Glacier Bay",
+        "state": "AK",
+        "visited": "8/16/2024",
+        "boat": true,
+        "visuals": 8,
+        "vibes": 7,
+        "activities": 5,
+        "total": 20
+      },
+      {
+        "name": "Haleakalā",
+        "state": "HI",
+        "visited": "10/4/2021",
+        "flight": true,
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 5,
+        "total": 19
+      },
+      {
+        "name": "Redwood",
+        "state": "CA",
+        "visited": "6/7/2022",
+        "visuals": 6,
+        "vibes": 8,
+        "activities": 5,
+        "total": 19
+      },
+      {
+        "name": "Joshua Tree",
+        "state": "CA",
+        "visited": "6/10/2022",
+        "visuals": 6,
+        "vibes": 7,
+        "activities": 6,
+        "total": 19
+      },
+      {
+        "name": "Death Valley",
+        "state": "CA, NV",
+        "visited": "6/11/2022",
+        "visuals": 7,
+        "vibes": 6,
+        "activities": 6,
+        "total": 19
+      },
+      {
+        "name": "Lassen Volcanic",
+        "state": "CA",
+        "visited": "6/18/2022",
+        "visuals": 7,
+        "vibes": 6,
+        "activities": 6,
+        "total": 19
+      },
+      {
+        "name": "Great Basin",
+        "state": "NV",
+        "visited": "7/25/2023",
+        "visuals": 6,
+        "vibes": 6,
+        "activities": 7,
+        "total": 19
+      },
+      {
+        "name": "Shenandoah",
+        "state": "VA",
+        "visited": "9/12/2026",
+        "visuals": 6,
+        "vibes": 7,
+        "activities": 6,
+        "total": 19
+      },
+      {
+        "name": "Acadia",
+        "state": "ME",
+        "visited": "9/5/2021",
+        "visuals": 6,
+        "vibes": 5,
+        "activities": 7,
+        "total": 18
+      },
+      {
+        "name": "Guadalupe Mountains",
+        "state": "TX",
+        "visited": "7/29/2023",
+        "visuals": 6,
+        "vibes": 6,
+        "activities": 6,
+        "total": 18
+      },
+      {
+        "name": "Great Smoky Mountains",
+        "state": "NC, TN",
+        "visited": "9/16/2025",
+        "visuals": 6,
+        "vibes": 6,
+        "activities": 6,
+        "total": 18
+      },
+      {
+        "name": "Rocky Mountain",
+        "state": "CO",
+        "visited": "8/6/2023",
+        "visuals": 6,
+        "vibes": 6,
+        "activities": 5,
+        "total": 17
+      },
+      {
+        "name": "Virgin Islands",
+        "state": "VI",
+        "visited": "2/23/2024",
+        "flight": true,
+        "visuals": 8,
+        "vibes": 6,
+        "activities": 3,
+        "total": 17
+      },
+      {
+        "name": "Voyageurs",
+        "state": "MN",
+        "visited": "8/4/2025",
+        "visuals": 5,
+        "vibes": 6,
+        "activities": 6,
+        "total": 17
+      },
+      {
+        "name": "Isle Royale",
+        "state": "MI",
+        "visited": "8/7/2025",
+        "boat": true,
+        "visuals": 5,
+        "vibes": 6,
+        "activities": 6,
+        "total": 17
+      },
+      {
+        "name": "Mammoth Cave",
+        "state": "KY",
+        "visited": "12/21/2025",
+        "visuals": 6,
+        "vibes": 6,
+        "activities": 5,
+        "total": 17
+      },
+      {
+        "name": "Gates of the Arctic",
+        "state": "AK",
+        "visited": "8/6/2026",
+        "flight": true,
+        "visuals": 6,
+        "vibes": 7,
+        "activities": 4,
+        "total": 17
+      },
+      {
+        "name": "American Samoa",
+        "state": "AS",
+        "visited": "8/27/2026",
+        "flight": true,
+        "visuals": 6,
+        "vibes": 5,
+        "activities": 6,
+        "total": 17
+      },
+      {
+        "name": "Saguaro",
+        "state": "AZ",
+        "visited": "7/27/2023",
+        "visuals": 6,
+        "vibes": 5,
+        "activities": 5,
+        "total": 16
+      },
+      {
+        "name": "Everglades",
+        "state": "FL",
+        "visited": "2/24/2024",
+        "visuals": 3,
+        "vibes": 7,
+        "activities": 6,
+        "total": 16
+      },
+      {
+        "name": "Biscayne",
+        "state": "FL",
+        "visited": "2/27/2024",
+        "visuals": 4,
+        "vibes": 5,
+        "activities": 6,
+        "total": 15
+      },
+      {
+        "name": "Lake Clark",
+        "state": "AK",
+        "visited": "8/3/2026",
+        "flight": true,
+        "visuals": 4,
+        "vibes": 6,
+        "activities": 5,
+        "total": 15
+      },
+      {
+        "name": "Kobuk Valley",
+        "state": "AK",
+        "visited": "8/6/2026",
+        "flight": true,
+        "visuals": 5,
+        "vibes": 6,
+        "activities": 4,
+        "total": 15
+      },
+      {
+        "name": "Cuyahoga Valley",
+        "state": "OH",
+        "visited": "8/30/2021",
+        "visuals": 4,
+        "vibes": 5,
+        "activities": 5,
+        "total": 14
+      },
+      {
+        "name": "Olympic",
+        "state": "WA",
+        "visited": "6/5/2022",
+        "visuals": 5,
+        "vibes": 5,
+        "activities": 4,
+        "total": 14
+      },
+      {
+        "name": "Denali",
+        "state": "AK",
+        "visited": "8/22/2024",
+        "visuals": 2,
+        "vibes": 7,
+        "activities": 5,
+        "total": 14
+      },
+      {
+        "name": "Indiana Dunes",
+        "state": "IN",
+        "visited": "8/29/2021",
+        "visuals": 4,
+        "vibes": 5,
+        "activities": 4,
+        "total": 13
+      },
+      {
+        "name": "Hot Springs",
+        "state": "AR",
+        "visited": "12/16/2025",
+        "visuals": 3,
+        "vibes": 5,
+        "activities": 5,
+        "total": 13
+      },
+      {
+        "name": "Wind Cave",
+        "state": "SD",
+        "visited": "8/7/2023",
+        "visuals": 5,
+        "vibes": 4,
+        "activities": 3,
+        "total": 12
+      },
+      {
+        "name": "Pinnacles",
+        "state": "CA",
+        "visited": "6/8/2022",
+        "visuals": 4,
+        "vibes": 2,
+        "activities": 5,
+        "total": 11
+      },
+      {
+        "name": "Gateway Arch",
+        "state": "MO",
+        "visited": "9/19/2021",
+        "visuals": 1,
+        "vibes": 5,
+        "activities": 4,
+        "total": 10
+      },
+      {
+        "name": "Congaree",
+        "state": "SC",
+        "visited": "9/17/2025",
+        "visuals": 2,
+        "vibes": 4,
+        "activities": 4,
+        "total": 10
+      },
+      {
+        "name": "Channel Islands",
+        "state": "CA",
+        "visited": "6/9/2022",
+        "boat": true,
+        "visuals": 3,
+        "vibes": 4,
+        "activities": 2,
+        "total": 9
+      },
+      {
+        "name": "Chiricahua",
+        "state": "AZ"
+      }
+    ],
+    "states": [
+      {
+        "state": "WA",
+        "day": 1,
+        "city": "Seattle",
+        "arrive": "Saturday, 8/14, 11:00 AM",
+        "poi": "Home"
+      },
+      {
+        "state": "ID",
+        "day": 1,
+        "city": "Coeur d'Alene",
+        "arrive": "Saturday, 8/14, 5:13 PM",
+        "poi": "McEuen Park"
+      },
+      {
+        "state": "MT",
+        "day": 2,
+        "city": "Missoula",
+        "arrive": "Sunday, 8/15, 11:31 AM",
+        "poi": "The Historical Museum"
+      },
+      {
+        "state": "WY",
+        "day": 3,
+        "city": "Yellowstone",
+        "arrive": "Monday, 8/16, 12:49 PM",
+        "poi": "Old Faithful, Grand Prismatic Spring, Morning Glory"
+      },
+      {
+        "state": "UT",
+        "day": 5,
+        "city": "Salt Lake City",
+        "arrive": "Wednesday, 8/18, 3:18 PM",
+        "poi": "Great Salt Lake"
+      },
+      {
+        "state": "CO",
+        "day": 7,
+        "city": "Grand Junction",
+        "arrive": "Friday, 8/20, 2:14 PM",
+        "poi": "Colorado National Monument"
+      },
+      {
+        "state": "NE",
+        "day": 9,
+        "city": "Gretna",
+        "arrive": "Sunday, 8/22, 9:30 PM",
+        "poi": "Corn"
+      },
+      {
+        "state": "IA",
+        "day": 11,
+        "city": "Sioux City",
+        "arrive": "Tuesday, 8/24, 10:51 AM",
+        "poi": "SUX Airport"
+      },
+      {
+        "state": "SD",
+        "day": 11,
+        "city": "Sioux Falls",
+        "arrive": "Tuesday, 8/24, 2:34 PM",
+        "poi": "Falls Park"
+      },
+      {
+        "state": "ND",
+        "day": 12,
+        "city": "Fargo",
+        "arrive": "Wednesday, 8/25, 1:27 PM",
+        "poi": "Fargo Visitors Center, Downtown"
+      },
+      {
+        "state": "MN",
+        "day": 13,
+        "city": "Minneapolis",
+        "arrive": "Thursday, 8/26, 1:09 PM",
+        "poi": "Mall of America"
+      },
+      {
+        "state": "WI",
+        "day": 14,
+        "city": "Madison",
+        "arrive": "Friday, 8/27, 1:31 PM",
+        "poi": "Memorial Union Terrace, State Street, Capitol, Milwaukee?"
+      },
+      {
+        "state": "IL",
+        "day": 15,
+        "city": "Chicago",
+        "arrive": "Saturday, 8/28, 11:27 AM",
+        "poi": "The Bean"
+      },
+      {
+        "state": "IN",
+        "day": 16,
+        "city": "Indiana Dunes",
+        "arrive": "Sunday, 8/29, 10:21 AM",
+        "poi": "Sand Dunes"
+      },
+      {
+        "state": "MI",
+        "day": 16,
+        "city": "Ann Arbor",
+        "arrive": "Sunday, 8/29, 7:54 PM",
+        "poi": "UMich"
+      },
+      {
+        "state": "OH",
+        "day": 17,
+        "city": "Akron",
+        "arrive": "Monday, 8/30, 1:42 PM",
+        "poi": "Cuyahoga Valley, Rock Hall, Stan Hywet"
+      },
+      {
+        "state": "PA",
+        "day": 18,
+        "city": "Erie",
+        "arrive": "Tuesday, 8/31, 10:54 AM",
+        "poi": "Presque Isle"
+      },
+      {
+        "state": "NY",
+        "day": 18,
+        "city": "Niagara Falls",
+        "arrive": "Tuesday, 8/31, 4:24 PM",
+        "poi": "Niagara Falls"
+      },
+      {
+        "state": "VT",
+        "day": 20,
+        "city": "Montpelier",
+        "arrive": "Thursday, 9/2, 2:04 PM",
+        "poi": "Montpelier City Hall"
+      },
+      {
+        "state": "NH",
+        "day": 20,
+        "city": "Hanover",
+        "arrive": "Thursday, 9/2, 7:16 PM",
+        "poi": "Dartmouth, Cornish-Windsor Bridge, Packard Hill Bridge"
+      },
+      {
+        "state": "ME",
+        "day": 22,
+        "city": "Portland",
+        "arrive": "Saturday, 9/4, 4:38 PM",
+        "poi": "Portland Head Light"
+      },
+      {
+        "state": "MA",
+        "day": 23,
+        "city": "Boston",
+        "arrive": "Sunday, 9/5, 8:38 PM",
+        "poi": "Harvard, MIT, JP Licks, Faneuil Hall, Gardner Museum, Smoot Bridge"
+      },
+      {
+        "state": "RI",
+        "day": 24,
+        "city": "Providence",
+        "arrive": "Monday, 9/6, 3:39 PM",
+        "poi": "Brown, Apsara"
+      },
+      {
+        "state": "CT",
+        "day": 25,
+        "city": "New Haven",
+        "arrive": "Tuesday, 9/7, 10:43 AM",
+        "poi": "Yale, Louis' Lunch"
+      },
+      {
+        "state": "NJ",
+        "day": 26,
+        "city": "Princeton",
+        "arrive": "Wednesday, 9/8, 12:21 PM",
+        "poi": "Princeton"
+      },
+      {
+        "state": "DE",
+        "day": 27,
+        "city": "Wilmington",
+        "arrive": "Thursday, 9/9, 10:48 AM",
+        "poi": "Wilmington Riverwalk"
+      },
+      {
+        "state": "MD",
+        "day": 27,
+        "city": "Baltimore",
+        "arrive": "Thursday, 9/9, 2:18 PM",
+        "poi": "Fort McHenry"
+      },
+      {
+        "state": "WV",
+        "day": 28,
+        "city": "Harpers Ferry",
+        "arrive": "Friday, 9/10, 10:04 AM"
+      },
+      {
+        "state": "VA",
+        "day": 29,
+        "city": "Richmond",
+        "arrive": "Saturday, 9/11, 10:56 AM",
+        "poi": "Maymont"
+      },
+      {
+        "state": "NC",
+        "day": 29,
+        "city": "Durham",
+        "arrive": "Saturday, 9/11, 4:56 PM",
+        "poi": "Duke, Cook Out, Bojangles"
+      },
+      {
+        "state": "SC",
+        "day": 30,
+        "city": "Greenville",
+        "arrive": "Sunday, 9/12, 3:45 PM",
+        "poi": "Liberty Bridge, Downtown"
+      },
+      {
+        "state": "GA",
+        "day": 31,
+        "city": "Atlanta",
+        "arrive": "Monday, 9/13, 2:39 PM",
+        "poi": "Yumbii, Aquarium, Olympic Park"
+      },
+      {
+        "state": "FL",
+        "day": 32,
+        "city": "Pensacola",
+        "arrive": "Tuesday, 9/14, 9:08 PM",
+        "poi": "Joe Patti's Seafood, gulf islands national seashore, Portofino Island"
+      },
+      {
+        "state": "AL",
+        "day": 33,
+        "city": "Mobile",
+        "arrive": "Wednesday, 9/15, 11:19 AM",
+        "poi": "USS Alabama"
+      },
+      {
+        "state": "LA",
+        "day": 33,
+        "city": "New Orleans",
+        "arrive": "Wednesday, 9/15, 5:13 PM",
+        "poi": "French Quarter, Cafe Du Monde"
+      },
+      {
+        "state": "MS",
+        "day": 34,
+        "city": "Jackson",
+        "arrive": "Thursday, 9/16, 12:58 PM",
+        "poi": "Thai Time, Brookhaven (en route)"
+      },
+      {
+        "state": "TN",
+        "day": 35,
+        "city": "Memphis",
+        "arrive": "Friday, 9/17, 1:10 PM",
+        "poi": "Graceland, Beale Street, The Pyramid, Memphis Zoo"
+      },
+      {
+        "state": "AR",
+        "day": 36,
+        "city": "Jonesboro",
+        "arrive": "Saturday, 9/18, 10:34 AM"
+      },
+      {
+        "state": "KY",
+        "day": 36,
+        "city": "Paducah",
+        "arrive": "Saturday, 9/18, 7:08 PM",
+        "poi": "Whitehaven Welcome Center, Kentucky Fried Chicken"
+      },
+      {
+        "state": "MO",
+        "day": 37,
+        "city": "St. Louis",
+        "arrive": "Sunday, 9/19, 12:37 PM",
+        "poi": "Gateway Arch, St. Louis Zoo"
+      },
+      {
+        "state": "KS",
+        "day": 37,
+        "city": "Wichita",
+        "arrive": "Sunday, 9/19, 11:26 PM",
+        "poi": "Keeper of the Plains"
+      },
+      {
+        "state": "OK",
+        "day": 38,
+        "city": "Oklahoma City",
+        "arrive": "Monday, 9/20, 3:38 PM",
+        "poi": "Bricktown, Myriad Gardens"
+      },
+      {
+        "state": "TX",
+        "day": 39,
+        "city": "Amarillo",
+        "arrive": "Tuesday, 9/21, 4:50 PM",
+        "poi": "Palo Duro State Park, Cadillac Ranch"
+      },
+      {
+        "state": "NM",
+        "day": 40,
+        "city": "Albuquerque",
+        "arrive": "Wednesday, 9/22, 5:37 PM",
+        "poi": "Petroglyph National Monument"
+      },
+      {
+        "state": "AZ",
+        "day": 41,
+        "city": "Kingman",
+        "arrive": "Thursday, 9/23, 6:50 PM",
+        "poi": "Petrified Forest, Meteor Crater"
+      },
+      {
+        "state": "NV",
+        "day": 42,
+        "city": "Las Vegas",
+        "arrive": "Friday, 9/24, 1:00 PM",
+        "poi": "Vegas Strip, Penn and Teller"
+      },
+      {
+        "state": "CA",
+        "day": 43,
+        "city": "Los Angeles",
+        "arrive": "Saturday, 9/25, 2:24 PM",
+        "poi": "Hollywood Sign, Griffith Observatory, KBBQ"
+      },
+      {
+        "state": "OR",
+        "day": 45,
+        "city": "Medford",
+        "arrive": "Monday, 9/27, 10:01 PM",
+        "poi": "Crater Lake"
+      },
+      {
+        "state": "AK",
+        "day": 48,
+        "city": "Anchorage",
+        "arrive": "Thursday, 9/30, 1:56 PM",
+        "poi": "Anchorage Museum (Alaska)"
+      },
+      {
+        "state": "HI",
+        "day": 49,
+        "city": "Kahului (Maui)",
+        "arrive": "Friday, 10/1, 9:56 PM",
+        "poi": "Ka'anapali Beach (Delta)"
+      }
+    ],
+    "countries": [
+      {
+        "name": "China",
+        "visited": "1993-01-05",
+        "note": "Hong Kong"
+      },
+      {
+        "name": "United States",
+        "visited": "1993-09-01"
+      },
+      {
+        "name": "Canada",
+        "visited": "2000-03-01"
+      },
+      {
+        "name": "Korea, South",
+        "visited": "2024-05-02"
+      },
+      {
+        "name": "Spain",
+        "visited": "2025-02-13"
+      },
+      {
+        "name": "France",
+        "visited": "2025-02-19"
+      },
+      {
+        "name": "Iceland",
+        "visited": "2025-09-28"
+      },
+      {
+        "name": "United Kingdom",
+        "visited": "2025-10-05"
+      },
+      {
+        "name": "The Bahamas",
+        "visited": "2025-12-17"
+      },
+      {
+        "name": "Luxembourg",
+        "visited": "2026-03-25"
+      },
+      {
+        "name": "Belgium",
+        "visited": "2026-03-26"
+      },
+      {
+        "name": "Netherlands",
+        "visited": "2026-03-28"
+      },
+      {
+        "name": "Germany",
+        "visited": "2026-03-30"
+      },
+      {
+        "name": "Brazil",
+        "visited": "2026-07-05"
+      },
+      {
+        "name": "Samoa",
+        "visited": "2026-08-28"
+      },
+      {
+        "name": "Australia",
+        "visited": "2026-08-31"
+      },
+      {
+        "name": "Singapore",
+        "visited": "2026-09-04"
+      },
+      {
+        "name": "Qatar",
+        "visited": "2026-09-07"
+      },
+      {
+        "name": "Italy",
+        "visited": "2026-09-08"
+      },
+      {
+        "name": "Vatican City",
+        "visited": "2026-09-09"
+      }
+    ]
   },
   "json": {
     "title": "JSON",

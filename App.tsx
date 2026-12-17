@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
+import { CountriesMap, type CountryVisit } from "./CountriesMap";
 
 function useFetch<T>(url: string) {
   const [data, setData] = useState<T | null>(null);
@@ -30,6 +31,78 @@ const colors = [
   "is-success",
   "is-dark",
 ];
+
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
+type StateVisit = {
+  state: string;
+  day?: number;
+  city?: string;
+  arrive?: string;
+  poi?: string;
+};
+
+type Park = {
+  name: string;
+  state: string;
+  visited?: string;
+  flight?: boolean;
+  boat?: boolean;
+  visuals?: number;
+  vibes?: number;
+  activities?: number;
+  total?: number;
+};
+
+type TripStat = {
+  value: string;
+  label: string;
+};
+
+type Trip = {
+  name: string;
+  year: number;
+  month?: number | string;
+  description?: string;
+  url?: string;
+  image?: string;
+};
+
+const getMonthNumber = (month?: number | string): number => {
+  if (typeof month === "number") {
+    return month;
+  }
+  if (typeof month === "string") {
+    const idx = MONTHS.findIndex((m) =>
+      month.toLowerCase().startsWith(m.toLowerCase()),
+    );
+    return idx >= 0 ? idx + 1 : 0;
+  }
+  return 0;
+};
+
+const formatTripDate = (trip: Trip): string => {
+  if (typeof trip.month === "number" && trip.month >= 1 && trip.month <= 12) {
+    return `${MONTHS[trip.month - 1]} ${trip.year}`;
+  }
+  if (typeof trip.month === "string" && trip.month.trim()) {
+    return `${trip.month.trim()} ${trip.year}`;
+  }
+  return `${trip.year}`;
+};
 
 const isDevProject = (url: string | null) => url?.startsWith("https://www.npmjs.com") || url?.startsWith("https://github.com");
 
@@ -69,6 +142,47 @@ const App = () => {
   if (!data) {
     return null;
   }
+  const trips: Trip[] = [...(data.trips?.content ?? [])].sort(
+    (a, b) =>
+      b.year - a.year || getMonthNumber(b.month) - getMonthNumber(a.month),
+  );
+  const tripYears = Array.from(new Set(trips.map((t) => t.year))).sort(
+    (a, b) => b - a,
+  );
+  const yearColorMap = new Map<number, string>();
+  const states: StateVisit[] = data.trips?.states ?? [];
+  const parks: Park[] = data.trips?.parks ?? [];
+  const visitedCountries: CountryVisit[] = data.trips?.countries ?? [];
+  const visitedParksCount = parks.filter((p) => Boolean(p.visited)).length;
+  const tripStats: TripStat[] = [
+    ...(states.length > 0
+      ? [
+          {
+            value: `${states.length}/50`,
+            label: "States",
+          },
+        ]
+      : []),
+    ...(parks.length > 0
+      ? [
+          {
+            value: `${visitedParksCount}/${parks.length}`,
+            label: "National Parks",
+          },
+        ]
+      : []),
+    ...(visitedCountries.length > 0
+      ? [
+          {
+            value: String(visitedCountries.length),
+            label: "Countries",
+          },
+        ]
+      : []),
+  ];
+  tripYears.forEach((year, idx) => {
+    yearColorMap.set(year, colors[idx % colors.length]);
+  });
   const json = {
     full_name: data.full_name,
     phone: data.phone,
@@ -86,8 +200,8 @@ const App = () => {
     skills: data.skills,
   };
   return (
-    <div data-theme="dark" className="columns">
-      <div className="column">
+    <div data-theme="dark" className="columns is-multiline">
+      <div className="column is-half-tablet is-one-quarter-widescreen">
         <div style={{ padding: "10px" }}>
           <p className="title">{data.full_name}</p>
           <p className="subtitle">{data.occupation}</p>
@@ -114,6 +228,8 @@ const App = () => {
               style={{
                 height: "400px",
                 width: "initial",
+                maxWidth: "100%",
+                objectFit: "contain",
                 paddingTop: "10px",
                 margin: "0 auto",
               }}
@@ -130,7 +246,7 @@ const App = () => {
           </pre>
         </div>
       </div>
-      <div className="column">
+      <div className="column is-half-tablet is-one-quarter-widescreen">
         <div style={{ padding: "10px" }}>
           <p className="title">{data.projects.title}</p>
           <p className="subtitle">{data.projects.subtitle}</p>
@@ -194,7 +310,97 @@ const App = () => {
           </div>
         </div>
       </div>
-      <div className="column">
+      {data.trips && (
+        <div className="column is-half-tablet is-one-quarter-widescreen">
+          <div style={{ padding: "10px" }}>
+            <p className="title">{data.trips.title}</p>
+            <p className="subtitle">{data.trips.subtitle}</p>
+            {tripStats.length > 0 && (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: `repeat(${tripStats.length}, 1fr)`,
+                  gap: "8px",
+                  marginBottom: "12px",
+                }}
+              >
+                {tripStats.map((stat: TripStat) => (
+                  <div
+                    key={stat.label}
+                    style={{
+                      backgroundColor: "black",
+                      borderRadius: "4px",
+                      padding: "10px 6px",
+                      textAlign: "center",
+                    }}
+                  >
+                    <div style={{ fontSize: "1.25rem", fontWeight: 700 }}>
+                      {stat.value}
+                    </div>
+                    <div style={{ fontSize: "0.75rem", opacity: 0.75 }}>
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <CountriesMap visitedCountries={visitedCountries} />
+            <div style={{ display: "flex", gap: "8px", flexDirection: "column" }}>
+              {trips.map((trip) => {
+                return (
+                  <div
+                    key={`${trip.name}-${trip.year}`}
+                    style={{
+                      backgroundColor: "black",
+                      borderRadius: "4px",
+                      overflow: "hidden",
+                    }}
+                  >
+                    {trip.image && (
+                      <div
+                        style={{
+                          height: 200,
+                          backgroundRepeat: "no-repeat",
+                          backgroundPosition: "center",
+                          backgroundImage: `url(${trip.image})`,
+                          backgroundSize: "cover",
+                        }}
+                      />
+                    )}
+                    <div style={{ padding: "8px 10px" }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          gap: "6px",
+                          alignItems: "center",
+                          flexWrap: "wrap",
+                        }}
+                      >
+                        {trip.url ? (
+                          <a href={trip.url} target="_blank" rel="noreferrer">
+                            {trip.name}
+                          </a>
+                        ) : (
+                          <strong>{trip.name}</strong>
+                        )}
+                        <span className={`tag ${yearColorMap.get(trip.year)}`}>
+                          {formatTripDate(trip)}
+                        </span>
+                      </div>
+                      {trip.description && (
+                        <div style={{ marginTop: "4px" }}>
+                          {trip.description}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="column is-half-tablet is-one-quarter-widescreen">
         <div style={{ padding: "10px" }}>
           <p className="title">{data.json.title}</p>
           <p className="subtitle">{data.json.subtitle}</p>
