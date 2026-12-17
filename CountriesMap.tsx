@@ -264,6 +264,15 @@ export const CountriesMap: React.FC<{
               >
                 <thead>
                   <tr>
+                    <th
+                      style={{
+                        borderColor: "#242933",
+                        width: "1%",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      #
+                    </th>
                     <th style={{ borderColor: "#242933" }}>Country</th>
                     <th
                       style={{
@@ -276,7 +285,7 @@ export const CountriesMap: React.FC<{
                   </tr>
                 </thead>
                 <tbody>
-                  {visitedCountries.map((c) => {
+                  {visitedCountries.map((c, idx) => {
                     const isHovered = hovered?.name === c.name;
                     return (
                       <tr
@@ -296,6 +305,16 @@ export const CountriesMap: React.FC<{
                           transition: "background-color 120ms ease",
                         }}
                       >
+                        <td
+                          style={{
+                            borderColor: "#1a1f27",
+                            opacity: 0.65,
+                            fontVariantNumeric: "tabular-nums",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {idx + 1}
+                        </td>
                         <td style={{ borderColor: "#1a1f27" }}>
                           {c.name}
                           {c.note && (
