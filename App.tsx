@@ -128,34 +128,22 @@ type ProjectRepo = {
 
 type Trip = {
   name: string;
-  year: number;
-  month?: number | string;
+  start: string;
+  duration_days?: number;
   description?: string;
   url?: string;
   image?: string;
 };
 
-const getMonthNumber = (month?: number | string): number => {
-  if (typeof month === "number") {
-    return month;
-  }
-  if (typeof month === "string") {
-    const idx = MONTHS.findIndex((m) =>
-      month.toLowerCase().startsWith(m.toLowerCase()),
-    );
-    return idx >= 0 ? idx + 1 : 0;
-  }
-  return 0;
-};
+const getTripYear = (trip: Trip): number => Number(trip.start.slice(0, 4));
 
 const formatTripDate = (trip: Trip): string => {
-  if (typeof trip.month === "number" && trip.month >= 1 && trip.month <= 12) {
-    return `${MONTHS[trip.month - 1]} ${trip.year}`;
+  const [year, month] = trip.start.split("-");
+  const monthNum = Number(month);
+  if (monthNum >= 1 && monthNum <= 12) {
+    return `${MONTHS[monthNum - 1]} ${year}`;
   }
-  if (typeof trip.month === "string" && trip.month.trim()) {
-    return `${trip.month.trim()} ${trip.year}`;
-  }
-  return `${trip.year}`;
+  return year;
 };
 
 const isDevProject = (url: string | null) => url?.startsWith("https://www.npmjs.com") || url?.startsWith("https://github.com");
@@ -190,11 +178,10 @@ const App = () => {
   if (!data) {
     return null;
   }
-  const trips: Trip[] = [...(data.trips?.content ?? [])].sort(
-    (a, b) =>
-      b.year - a.year || getMonthNumber(b.month) - getMonthNumber(a.month),
+  const trips: Trip[] = [...(data.trips?.content ?? [])].sort((a, b) =>
+    b.start.localeCompare(a.start),
   );
-  const tripYears = Array.from(new Set(trips.map((t) => t.year))).sort(
+  const tripYears = Array.from(new Set(trips.map(getTripYear))).sort(
     (a, b) => b - a,
   );
   const yearColorMap = new Map<number, string>();
@@ -358,7 +345,7 @@ const App = () => {
               {trips.map((trip) => {
                 return (
                   <div
-                    key={`${trip.name}-${trip.year}`}
+                    key={`${trip.name}-${trip.start}`}
                     className="trip-card"
                   >
                     {trip.image && (
@@ -378,7 +365,7 @@ const App = () => {
                         ) : (
                           <strong>{trip.name}</strong>
                         )}
-                        <span className={`tag ${yearColorMap.get(trip.year)}`}>
+                        <span className={`tag ${yearColorMap.get(getTripYear(trip))}`}>
                           {formatTripDate(trip)}
                         </span>
                       </div>

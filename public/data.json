@@ -471,111 +471,103 @@
     "content": [
       {
         "name": "Around the World in Twenty Days",
-        "year": 2026,
-        "month": 8,
-        "description": "A whirlwind westward circumnavigation of the globe in twenty days: American Samoa, Samoa, Australia, Singapore, Qatar, Italy, Vatican City, and Shenandoah/New River Gorge NPs."
+        "start": "2026-08-27",
+        "duration_days": 20,
+        "description": "A westward circumnavigation of the globe: American Samoa, Samoa, Sydney, Singapore, Doha, Rome, Vatican City, and Virginia (Shenandoah and New River Gorge NPs)."
       },
       {
         "name": "Alaska Pt. 2",
-        "year": 2026,
-        "month": 8,
-        "description": "Alaska's last 4 parks: Katmai, Lake Clark, Kobuk Valley, and Gates of the Arctic."
+        "start": "2026-08-02",
+        "duration_days": 5,
+        "description": "Second trip to visit Alaska's last 4 parks: Katmai, Lake Clark, Kobuk Valley, and Gates of the Arctic."
       },
       {
         "name": "Rio De Janeiro",
-        "year": 2026,
-        "month": 7,
-        "description": "Trip to Rio de Janeiro, Brazil."
+        "start": "2026-07-06",
+        "duration_days": 5,
+        "description": "A weeklong trip to Rio de Janeiro, Brazil."
       },
       {
         "name": "Europe Pt. 2",
-        "year": 2026,
-        "month": 3,
-        "description": "Second trip exploring Europe: Belgium, The Netherlands, Germany, and Luxembourg."
+        "start": "2026-03-23",
+        "duration_days": 9,
+        "description": "Second trip exploring Western Europe: Paris, Luxembourg, Belgium, the Netherlands, and Cologne, Germany."
       },
       {
-        "name": "The Bahamas",
-        "year": 2025,
-        "month": 12,
-        "description": "Island getaway to the Bahamas, plus Mammoth Cave and Hot Springs."
+        "name": "The Bahamas/Southern Parks",
+        "start": "2025-12",
+        "description": "A few days in Nassau, Bahamas spent amongst a trip to Mammoth Cave and Hot Springs NPs."
       },
       {
         "name": "Iceland/Scotland",
-        "year": 2025,
-        "month": 9,
-        "description": "Exploring Iceland and Scotland."
+        "start": "2025-09-28",
+        "duration_days": 15,
+        "description": "Exploring Iceland (Reykjavik, the Snæfellsnes peninsula, the north, Vestmannaeyjar) and the UK (the Scottish Highlands — Fort William, Inverness, Skye, and London by the Caledonian Sleeper)."
       },
       {
         "name": "The Southeast Parks",
-        "year": 2025,
-        "month": 9,
-        "description": "Visiting national parks across the US Southeast: Congaree and Great Smoky Mountains."
+        "start": "2025-09",
+        "description": "Visiting Charleston, Asheville, and national parks in the Southeast: Congaree and Great Smoky Mountains."
       },
       {
         "name": "The Midwest Parks",
-        "year": 2025,
-        "month": 8,
-        "description": "Visiting parks across the US Midwest: Voyageurs, Isle Royale, and Painted Rocks."
+        "start": "2025-08-04",
+        "duration_days": 7,
+        "description": "Upper Midwest road trip through Minnesota's North Shore, Wisconsin, and Michigan's Upper Peninsula, visiting Voyageurs, Isle Royale, and Painted Rocks."
       },
       {
         "name": "Europe Pt. 1",
-        "year": 2025,
-        "month": 2,
-        "description": "First trip exploring Europe: Spain and France."
+        "start": "2025-02-13",
+        "duration_days": 8,
+        "description": "First trip exploring Europe: Seville and Barcelona in Spain, then Paris, France."
       },
       {
         "name": "Alaska Pt. 1",
-        "year": 2024,
-        "month": 8,
-        "description": "Cruise to Glacier Bay, plus Wrangell-St. Elias, Denali, Kenai Fjords."
+        "start": "2024-08-12",
+        "duration_days": 12,
+        "description": "Alaska by cruise ship and road: Ketchikan, Juneau, Whittier, Anchorage, visiting Glacier Bay, Wrangell-St. Elias, Denali, and Kenai Fjords."
       },
       {
         "name": "South Korea",
-        "year": 2024,
-        "month": 5,
-        "description": "Trip to South Korea."
+        "start": "2024-05-02",
+        "duration_days": 11,
+        "description": "Trip to South Korea: Seoul, Busan, and Jeju Island."
       },
       {
         "name": "Florida Parks",
-        "year": 2024,
-        "month": 2,
-        "description": "Dry Tortugas, Everglades, Biscayne, and the Virgin Islands."
+        "start": "2024-02-22",
+        "duration_days": 9,
+        "description": "St. Thomas, Miami and the Florida Keys, visiting Dry Tortugas, Everglades, Biscayne, and Virgin Islands NPs."
       },
       {
         "name": "Big Park Loop",
-        "year": 2023,
-        "month": 8,
-        "description": "Road trip looping through 14 national parks."
+        "start": "2023-07-23",
+        "duration_days": 20,
+        "description": "14 national parks across Nevada, Arizona, New Mexico (Carlsbad, Roswell), Texas, Colorado, the Dakotas, and Montana"
       },
       {
         "name": "Mardi Gras",
-        "year": 2023,
-        "month": 2,
-        "description": "Trip to New Orleans for Mardi Gras."
+        "start": "2023-02-16",
+        "duration_days": 7,
+        "description": "Smokestack team trip to New Orleans for Mardi Gras."
       },
       {
         "name": "Hawaii: The Big Island",
-        "year": 2023,
-        "month": 1,
+        "start": "2023-01-18",
+        "duration_days": 4,
         "description": "Island trip to the Big Island of Hawaii, including Hawaii Volcanoes NP."
       },
       {
         "name": "West Coast Down the 101",
-        "year": 2022,
-        "month": 6,
-        "description": "Road trip down US Route 101 along the West Coast, visiting 14 national parks."
-      },
-      {
-        "name": "Hawaii: Maui",
-        "year": 2022,
-        "month": 4,
-        "description": "Island trip to Maui, Hawaii, including Haleakala NP."
+        "start": "2022-06-06",
+        "duration_days": 14,
+        "description": "Road trip down US Route 101 along the Oregon and California coasts, through San Francisco, Joshua Tree, Utah, the Grand Canyon, and home via Medford, visiting 14 national parks."
       },
       {
         "name": "50 States in 50 Days",
-        "year": 2021,
-        "month": 8,
-        "description": "Visiting all 50 US states in 50 days, including 12 national parks."
+        "start": "2021-08-14",
+        "duration_days": 50,
+        "description": "Visiting all 50 US states in 50 days, including 12 national parks: a 46-day, 12,600 mile cross-country loop followed by flights to Anchorage and Maui."
       }
     ],
     "parks": [
