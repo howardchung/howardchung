@@ -22,7 +22,6 @@ try {
     if (
       repo.homepage &&
       !repo.fork &&
-      !repo.homepage.endsWith(".jpg") &&
       !existsSync(fileName)
     ) {
       let picUrl = repo.homepage;

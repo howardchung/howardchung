@@ -11,6 +11,52 @@ const SHEETS = {
     "https://sheets.googleapis.com/v4/spreadsheets/1RhitMMsitwQvPf3mcYvHHXmQLV0he6UknxNsh7JK23o/values/Sheet1",
 };
 
+const GITHUB_USERS = ["howardchung", "odota"];
+
+type GitHubRepo = {
+  id: number;
+  name: string;
+  full_name: string;
+  html_url: string;
+  homepage: string | null;
+  description: string | null;
+  fork: boolean;
+  created_at: string;
+  language: string | null;
+  stargazers_count: number;
+};
+
+async function fetchGitHubRepos(user: string): Promise<GitHubRepo[]> {
+  const resp = await fetch(
+    `https://api.github.com/users/${user}/repos?per_page=100`,
+    {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "User-Agent": "howardchung-site-import",
+      },
+    },
+  );
+  if (!resp.ok) {
+    throw new Error(`Failed to fetch GitHub repos for ${user} (HTTP ${resp.status})`);
+  }
+  const json = await resp.json();
+  if (!Array.isArray(json)) {
+    throw new Error(`Unexpected GitHub response format for ${user}`);
+  }
+  return json.map((r) => ({
+    id: r.id,
+    name: r.name,
+    full_name: r.full_name,
+    html_url: r.html_url,
+    homepage: r.homepage ?? null,
+    description: r.description ?? null,
+    fork: Boolean(r.fork),
+    created_at: r.created_at,
+    language: r.language ?? null,
+    stargazers_count: r.stargazers_count ?? 0,
+  }));
+}
+
 async function fetchSheetValues(name: string, apiUrl: string): Promise<string[][]> {
   const resp = await fetch(`${WORKER_URL}${apiUrl}`);
   if (!resp.ok) {
@@ -26,11 +72,22 @@ async function fetchSheetValues(name: string, apiUrl: string): Promise<string[][
   return json.values;
 }
 
-const [countryRows, parkRows, stateRows] = await Promise.all([
+const [countryRows, parkRows, stateRows, ...repoLists] = await Promise.all([
   fetchSheetValues("countries", SHEETS.countries),
   fetchSheetValues("parks", SHEETS.parks),
   fetchSheetValues("states", SHEETS.states),
+  ...GITHUB_USERS.map((user) => fetchGitHubRepos(user)),
 ]);
+
+const repos = repoLists
+  .flat()
+  .filter(
+    (repo) =>
+      repo.homepage &&
+      !repo.fork &&
+      repo.full_name !== "odota/web" &&
+      repo.full_name !== "odota/docs",
+  );
 
 const countries = countryRows
   .slice(1)
@@ -83,9 +140,10 @@ const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 data.trips.states = states;
 data.trips.parks = parks;
 data.trips.countries = countries;
+data.projects.repos = repos;
 fs.writeFileSync(dataPath, JSON.stringify(data, null, 2) + "\n");
 
 const visitedParks = parks.filter((p) => Boolean(p.visited)).length;
 console.log(
-  `Imported ${states.length} states, ${parks.length} parks (${visitedParks} visited), ${countries.length} countries into ${dataPath}`,
+  `Imported ${states.length} states, ${parks.length} parks (${visitedParks} visited), ${countries.length} countries, ${repos.length} GitHub repos into ${dataPath}`,
 );

@@ -245,23 +245,27 @@ export const CountriesMap: React.FC<{
               {isTableExpanded ? "Hide" : "Show"} visited countries (
               {visitedCountries.length})
             </span>
-            <i
-              className={`fa-solid ${
-                isTableExpanded ? "fa-chevron-up" : "fa-chevron-down"
-              }`}
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               aria-hidden="true"
-            />
+              style={{
+                transform: isTableExpanded ? "rotate(180deg)" : "rotate(0deg)",
+                transition: "transform 150ms ease",
+              }}
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
           {isTableExpanded && (
             <div style={{ marginTop: "6px", overflowX: "auto" }}>
-              <table
-                className="table is-fullwidth is-narrow"
-                style={{
-                  backgroundColor: "transparent",
-                  fontSize: "0.8rem",
-                  marginBottom: 0,
-                }}
-              >
+              <table className="countries-table">
                 <thead>
                   <tr>
                     <th

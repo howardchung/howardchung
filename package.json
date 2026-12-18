@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "resume": "node --experimental-strip-types resume.ts",
     "capture": "node capture.ts",
-    "import-trips": "node import-trips.ts",
+    "import-data": "node import-data.ts",
     "prettier": "npx prettier --write ."
   },
   "dependencies": {
