@@ -228,7 +228,7 @@
         "name": "multiwatch",
         "full_name": "howardchung/multiwatch",
         "html_url": "https://github.com/howardchung/multiwatch",
-        "homepage": "https://raw.githubusercontent.com/howardchung/multiwatch/refs/heads/master/Screenshot_20200404-025329.jpg",
+        "homepage": "https://apkpure.com/multiwatch/io.gravitech.multiwatch",
         "description": "React Native stopwatch app supporting multiple simultaneous timers",
         "fork": false,
         "created_at": "2020-04-04T13:33:49Z",
@@ -356,6 +356,18 @@
         "stargazers_count": 1
       },
       {
+        "id": 1501883974,
+        "name": "trips",
+        "full_name": "howardchung/trips",
+        "html_url": "https://github.com/howardchung/trips",
+        "homepage": "https://trips.howardchung.net",
+        "description": "Where In The World Was Howard Chung?",
+        "fork": false,
+        "created_at": "2026-12-18T10:30:50Z",
+        "language": "TypeScript",
+        "stargazers_count": 1
+      },
+      {
         "id": 526889487,
         "name": "tv",
         "full_name": "howardchung/tv",
@@ -377,7 +389,7 @@
         "fork": false,
         "created_at": "2020-03-25T01:01:53Z",
         "language": "TypeScript",
-        "stargazers_count": 1287
+        "stargazers_count": 1289
       },
       {
         "id": 1486975557,
@@ -425,7 +437,7 @@
         "fork": false,
         "created_at": "2014-08-30T02:11:35Z",
         "language": "TypeScript",
-        "stargazers_count": 1643
+        "stargazers_count": 1645
       },
       {
         "id": 63844742,
@@ -437,7 +449,7 @@
         "fork": false,
         "created_at": "2016-07-21T06:54:36Z",
         "language": "TypeScript",
-        "stargazers_count": 397
+        "stargazers_count": 398
       },
       {
         "id": 66609882,
@@ -572,79 +584,6 @@
     ],
     "parks": [
       {
-        "name": "Canyonlands",
-        "state": "UT",
-        "visited": "8/19/2021",
-        "visuals": 10,
-        "vibes": 10,
-        "activities": 7,
-        "total": 27
-      },
-      {
-        "name": "Bryce Canyon",
-        "state": "UT",
-        "visited": "6/15/2022",
-        "visuals": 10,
-        "vibes": 9,
-        "activities": 8,
-        "total": 27
-      },
-      {
-        "name": "Yosemite",
-        "state": "CA",
-        "visited": "9/27/2021",
-        "visuals": 10,
-        "vibes": 9,
-        "activities": 7,
-        "total": 26
-      },
-      {
-        "name": "Zion",
-        "state": "UT",
-        "visited": "6/13/2022",
-        "visuals": 9,
-        "vibes": 8,
-        "activities": 9,
-        "total": 26
-      },
-      {
-        "name": "Glacier",
-        "state": "MT",
-        "visited": "8/11/2023",
-        "visuals": 9,
-        "vibes": 9,
-        "activities": 8,
-        "total": 26
-      },
-      {
-        "name": "North Cascades",
-        "state": "WA",
-        "visited": "10/5/2026",
-        "visuals": 10,
-        "vibes": 8,
-        "activities": 8,
-        "total": 26
-      },
-      {
-        "name": "Kings Canyon",
-        "state": "CA",
-        "visited": "6/17/2022",
-        "visuals": 10,
-        "vibes": 9,
-        "activities": 6,
-        "total": 25
-      },
-      {
-        "name": "Dry Tortugas",
-        "state": "FL",
-        "visited": "2/26/2024",
-        "boat": true,
-        "visuals": 8,
-        "vibes": 9,
-        "activities": 8,
-        "total": 25
-      },
-      {
         "name": "Yellowstone",
         "state": "WY, MO, ID",
         "visited": "8/17/2021",
@@ -663,6 +602,15 @@
         "total": 24
       },
       {
+        "name": "Canyonlands",
+        "state": "UT",
+        "visited": "8/19/2021",
+        "visuals": 10,
+        "vibes": 10,
+        "activities": 7,
+        "total": 27
+      },
+      {
         "name": "Arches",
         "state": "UT",
         "visited": "8/20/2021",
@@ -672,68 +620,40 @@
         "total": 24
       },
       {
-        "name": "Grand Canyon",
-        "state": "AZ",
-        "visited": "6/16/2022",
-        "visuals": 8,
-        "vibes": 9,
-        "activities": 7,
-        "total": 24
+        "name": "Indiana Dunes",
+        "state": "IN",
+        "visited": "8/29/2021",
+        "visuals": 4,
+        "vibes": 5,
+        "activities": 4,
+        "total": 13
       },
       {
-        "name": "Mount Rainier",
-        "state": "WA",
-        "visited": "6/20/2022",
-        "visuals": 8,
-        "vibes": 8,
-        "activities": 8,
-        "total": 24
+        "name": "Cuyahoga Valley",
+        "state": "OH",
+        "visited": "8/30/2021",
+        "visuals": 4,
+        "vibes": 5,
+        "activities": 5,
+        "total": 14
       },
       {
-        "name": "Mesa Verde",
-        "state": "CO",
-        "visited": "8/2/2023",
-        "visuals": 8,
-        "vibes": 8,
-        "activities": 8,
-        "total": 24
-      },
-      {
-        "name": "Black Canyon of the Gunnison",
-        "state": "CO",
-        "visited": "8/3/2023",
-        "visuals": 9,
-        "vibes": 8,
-        "activities": 7,
-        "total": 24
-      },
-      {
-        "name": "Badlands",
-        "state": "SD",
-        "visited": "8/8/2023",
-        "visuals": 9,
-        "vibes": 8,
-        "activities": 7,
-        "total": 24
-      },
-      {
-        "name": "Kenai Fjords",
-        "state": "AK",
-        "visited": "8/23/2024",
-        "visuals": 8,
-        "vibes": 9,
-        "activities": 7,
-        "total": 24
-      },
-      {
-        "name": "Katmai",
-        "state": "AK",
-        "visited": "8/2/2026",
-        "flight": true,
+        "name": "Acadia",
+        "state": "ME",
+        "visited": "9/5/2021",
         "visuals": 6,
-        "vibes": 10,
-        "activities": 8,
-        "total": 24
+        "vibes": 5,
+        "activities": 7,
+        "total": 18
+      },
+      {
+        "name": "Gateway Arch",
+        "state": "MO",
+        "visited": "9/19/2021",
+        "visuals": 1,
+        "vibes": 5,
+        "activities": 4,
+        "total": 10
       },
       {
         "name": "Petrified Forest",
@@ -745,13 +665,13 @@
         "total": 23
       },
       {
-        "name": "White Sands",
-        "state": "NM",
-        "visited": "7/28/2023",
-        "visuals": 8,
+        "name": "Yosemite",
+        "state": "CA",
+        "visited": "9/27/2021",
+        "visuals": 10,
         "vibes": 9,
-        "activities": 6,
-        "total": 23
+        "activities": 7,
+        "total": 26
       },
       {
         "name": "Crater Lake",
@@ -761,98 +681,6 @@
         "vibes": 8,
         "activities": 6,
         "total": 22
-      },
-      {
-        "name": "Hawaii Volcanoes",
-        "state": "HI",
-        "visited": "1/19/2023",
-        "flight": true,
-        "visuals": 8,
-        "vibes": 8,
-        "activities": 6,
-        "total": 22
-      },
-      {
-        "name": "Big Bend",
-        "state": "TX",
-        "visited": "7/30/2023",
-        "visuals": 8,
-        "vibes": 7,
-        "activities": 7,
-        "total": 22
-      },
-      {
-        "name": "New River Gorge",
-        "state": "WV",
-        "visited": "9/13/2026",
-        "visuals": 8,
-        "vibes": 8,
-        "activities": 6,
-        "total": 22
-      },
-      {
-        "name": "Capitol Reef",
-        "state": "UT",
-        "visited": "6/14/2022",
-        "visuals": 8,
-        "vibes": 7,
-        "activities": 6,
-        "total": 21
-      },
-      {
-        "name": "Sequoia",
-        "state": "CA",
-        "visited": "6/17/2022",
-        "visuals": 7,
-        "vibes": 7,
-        "activities": 7,
-        "total": 21
-      },
-      {
-        "name": "Great Sand Dunes",
-        "state": "CO",
-        "visited": "8/4/2023",
-        "visuals": 7,
-        "vibes": 8,
-        "activities": 6,
-        "total": 21
-      },
-      {
-        "name": "Theodore Roosevelt",
-        "state": "ND",
-        "visited": "8/9/2023",
-        "visuals": 7,
-        "vibes": 7,
-        "activities": 7,
-        "total": 21
-      },
-      {
-        "name": "Wrangell - St. Elias",
-        "state": "AK",
-        "visited": "8/19/2024",
-        "visuals": 7,
-        "vibes": 7,
-        "activities": 7,
-        "total": 21
-      },
-      {
-        "name": "Carlsbad Caverns",
-        "state": "NM",
-        "visited": "7/29/2023",
-        "visuals": 7,
-        "vibes": 7,
-        "activities": 6,
-        "total": 20
-      },
-      {
-        "name": "Glacier Bay",
-        "state": "AK",
-        "visited": "8/16/2024",
-        "boat": true,
-        "visuals": 8,
-        "vibes": 7,
-        "activities": 5,
-        "total": 20
       },
       {
         "name": "Haleakalā",
@@ -865,6 +693,15 @@
         "total": 19
       },
       {
+        "name": "Olympic",
+        "state": "WA",
+        "visited": "6/5/2022",
+        "visuals": 5,
+        "vibes": 5,
+        "activities": 4,
+        "total": 14
+      },
+      {
         "name": "Redwood",
         "state": "CA",
         "visited": "6/7/2022",
@@ -872,6 +709,25 @@
         "vibes": 8,
         "activities": 5,
         "total": 19
+      },
+      {
+        "name": "Pinnacles",
+        "state": "CA",
+        "visited": "6/8/2022",
+        "visuals": 4,
+        "vibes": 2,
+        "activities": 5,
+        "total": 11
+      },
+      {
+        "name": "Channel Islands",
+        "state": "CA",
+        "visited": "6/9/2022",
+        "boat": true,
+        "visuals": 3,
+        "vibes": 4,
+        "activities": 2,
+        "total": 9
       },
       {
         "name": "Joshua Tree",
@@ -892,6 +748,60 @@
         "total": 19
       },
       {
+        "name": "Zion",
+        "state": "UT",
+        "visited": "6/13/2022",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 9,
+        "total": 26
+      },
+      {
+        "name": "Capitol Reef",
+        "state": "UT",
+        "visited": "6/14/2022",
+        "visuals": 8,
+        "vibes": 7,
+        "activities": 6,
+        "total": 21
+      },
+      {
+        "name": "Bryce Canyon",
+        "state": "UT",
+        "visited": "6/15/2022",
+        "visuals": 10,
+        "vibes": 9,
+        "activities": 8,
+        "total": 27
+      },
+      {
+        "name": "Grand Canyon",
+        "state": "AZ",
+        "visited": "6/16/2022",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Kings Canyon",
+        "state": "CA",
+        "visited": "6/17/2022",
+        "visuals": 10,
+        "vibes": 9,
+        "activities": 6,
+        "total": 25
+      },
+      {
+        "name": "Sequoia",
+        "state": "CA",
+        "visited": "6/17/2022",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 7,
+        "total": 21
+      },
+      {
         "name": "Lassen Volcanic",
         "state": "CA",
         "visited": "6/18/2022",
@@ -899,6 +809,25 @@
         "vibes": 6,
         "activities": 6,
         "total": 19
+      },
+      {
+        "name": "Mount Rainier",
+        "state": "WA",
+        "visited": "6/20/2022",
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 8,
+        "total": 24
+      },
+      {
+        "name": "Hawaii Volcanoes",
+        "state": "HI",
+        "visited": "1/19/2023",
+        "flight": true,
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 6,
+        "total": 22
       },
       {
         "name": "Great Basin",
@@ -910,22 +839,31 @@
         "total": 19
       },
       {
-        "name": "Shenandoah",
-        "state": "VA",
-        "visited": "9/12/2026",
-        "visuals": 6,
-        "vibes": 7,
-        "activities": 6,
-        "total": 19
-      },
-      {
-        "name": "Acadia",
-        "state": "ME",
-        "visited": "9/5/2021",
+        "name": "Saguaro",
+        "state": "AZ",
+        "visited": "7/27/2023",
         "visuals": 6,
         "vibes": 5,
-        "activities": 7,
-        "total": 18
+        "activities": 5,
+        "total": 16
+      },
+      {
+        "name": "White Sands",
+        "state": "NM",
+        "visited": "7/28/2023",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 6,
+        "total": 23
+      },
+      {
+        "name": "Carlsbad Caverns",
+        "state": "NM",
+        "visited": "7/29/2023",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 6,
+        "total": 20
       },
       {
         "name": "Guadalupe Mountains",
@@ -937,13 +875,40 @@
         "total": 18
       },
       {
-        "name": "Great Smoky Mountains",
-        "state": "NC, TN",
-        "visited": "9/16/2025",
-        "visuals": 6,
-        "vibes": 6,
+        "name": "Big Bend",
+        "state": "TX",
+        "visited": "7/30/2023",
+        "visuals": 8,
+        "vibes": 7,
+        "activities": 7,
+        "total": 22
+      },
+      {
+        "name": "Mesa Verde",
+        "state": "CO",
+        "visited": "8/2/2023",
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 8,
+        "total": 24
+      },
+      {
+        "name": "Black Canyon of the Gunnison",
+        "state": "CO",
+        "visited": "8/3/2023",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Great Sand Dunes",
+        "state": "CO",
+        "visited": "8/4/2023",
+        "visuals": 7,
+        "vibes": 8,
         "activities": 6,
-        "total": 18
+        "total": 21
       },
       {
         "name": "Rocky Mountain",
@@ -955,6 +920,42 @@
         "total": 17
       },
       {
+        "name": "Wind Cave",
+        "state": "SD",
+        "visited": "8/7/2023",
+        "visuals": 5,
+        "vibes": 4,
+        "activities": 3,
+        "total": 12
+      },
+      {
+        "name": "Badlands",
+        "state": "SD",
+        "visited": "8/8/2023",
+        "visuals": 9,
+        "vibes": 8,
+        "activities": 7,
+        "total": 24
+      },
+      {
+        "name": "Theodore Roosevelt",
+        "state": "ND",
+        "visited": "8/9/2023",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 7,
+        "total": 21
+      },
+      {
+        "name": "Glacier",
+        "state": "MT",
+        "visited": "8/11/2023",
+        "visuals": 9,
+        "vibes": 9,
+        "activities": 8,
+        "total": 26
+      },
+      {
         "name": "Virgin Islands",
         "state": "VI",
         "visited": "2/23/2024",
@@ -963,6 +964,71 @@
         "vibes": 6,
         "activities": 3,
         "total": 17
+      },
+      {
+        "name": "Everglades",
+        "state": "FL",
+        "visited": "2/24/2024",
+        "visuals": 3,
+        "vibes": 7,
+        "activities": 6,
+        "total": 16
+      },
+      {
+        "name": "Dry Tortugas",
+        "state": "FL",
+        "visited": "2/26/2024",
+        "boat": true,
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 8,
+        "total": 25
+      },
+      {
+        "name": "Biscayne",
+        "state": "FL",
+        "visited": "2/27/2024",
+        "visuals": 4,
+        "vibes": 5,
+        "activities": 6,
+        "total": 15
+      },
+      {
+        "name": "Glacier Bay",
+        "state": "AK",
+        "visited": "8/16/2024",
+        "boat": true,
+        "visuals": 8,
+        "vibes": 7,
+        "activities": 5,
+        "total": 20
+      },
+      {
+        "name": "Wrangell - St. Elias",
+        "state": "AK",
+        "visited": "8/19/2024",
+        "visuals": 7,
+        "vibes": 7,
+        "activities": 7,
+        "total": 21
+      },
+      {
+        "name": "Denali",
+        "state": "AK",
+        "visited": "8/22/2024",
+        "visuals": 2,
+        "vibes": 7,
+        "activities": 5,
+        "total": 14
+      },
+      {
+        "name": "Kenai Fjords",
+        "state": "AK",
+        "visited": "8/23/2024",
+        "visuals": 8,
+        "vibes": 9,
+        "activities": 7,
+        "total": 24
       },
       {
         "name": "Voyageurs",
@@ -984,6 +1050,33 @@
         "total": 17
       },
       {
+        "name": "Great Smoky Mountains",
+        "state": "NC, TN",
+        "visited": "9/16/2025",
+        "visuals": 6,
+        "vibes": 6,
+        "activities": 6,
+        "total": 18
+      },
+      {
+        "name": "Congaree",
+        "state": "SC",
+        "visited": "9/17/2025",
+        "visuals": 2,
+        "vibes": 4,
+        "activities": 4,
+        "total": 10
+      },
+      {
+        "name": "Hot Springs",
+        "state": "AR",
+        "visited": "12/16/2025",
+        "visuals": 3,
+        "vibes": 5,
+        "activities": 5,
+        "total": 13
+      },
+      {
         "name": "Mammoth Cave",
         "state": "KY",
         "visited": "12/21/2025",
@@ -993,51 +1086,14 @@
         "total": 17
       },
       {
-        "name": "Gates of the Arctic",
+        "name": "Katmai",
         "state": "AK",
-        "visited": "8/6/2026",
+        "visited": "8/2/2026",
         "flight": true,
         "visuals": 6,
-        "vibes": 7,
-        "activities": 4,
-        "total": 17
-      },
-      {
-        "name": "American Samoa",
-        "state": "AS",
-        "visited": "8/27/2026",
-        "flight": true,
-        "visuals": 6,
-        "vibes": 5,
-        "activities": 6,
-        "total": 17
-      },
-      {
-        "name": "Saguaro",
-        "state": "AZ",
-        "visited": "7/27/2023",
-        "visuals": 6,
-        "vibes": 5,
-        "activities": 5,
-        "total": 16
-      },
-      {
-        "name": "Everglades",
-        "state": "FL",
-        "visited": "2/24/2024",
-        "visuals": 3,
-        "vibes": 7,
-        "activities": 6,
-        "total": 16
-      },
-      {
-        "name": "Biscayne",
-        "state": "FL",
-        "visited": "2/27/2024",
-        "visuals": 4,
-        "vibes": 5,
-        "activities": 6,
-        "total": 15
+        "vibes": 10,
+        "activities": 8,
+        "total": 24
       },
       {
         "name": "Lake Clark",
@@ -1050,6 +1106,16 @@
         "total": 15
       },
       {
+        "name": "Gates of the Arctic",
+        "state": "AK",
+        "visited": "8/6/2026",
+        "flight": true,
+        "visuals": 6,
+        "vibes": 7,
+        "activities": 4,
+        "total": 17
+      },
+      {
         "name": "Kobuk Valley",
         "state": "AK",
         "visited": "8/6/2026",
@@ -1060,95 +1126,41 @@
         "total": 15
       },
       {
-        "name": "Cuyahoga Valley",
-        "state": "OH",
-        "visited": "8/30/2021",
-        "visuals": 4,
+        "name": "American Samoa",
+        "state": "AS",
+        "visited": "8/27/2026",
+        "flight": true,
+        "visuals": 6,
         "vibes": 5,
-        "activities": 5,
-        "total": 14
+        "activities": 6,
+        "total": 17
       },
       {
-        "name": "Olympic",
-        "state": "WA",
-        "visited": "6/5/2022",
-        "visuals": 5,
-        "vibes": 5,
-        "activities": 4,
-        "total": 14
-      },
-      {
-        "name": "Denali",
-        "state": "AK",
-        "visited": "8/22/2024",
-        "visuals": 2,
+        "name": "Shenandoah",
+        "state": "VA",
+        "visited": "9/12/2026",
+        "visuals": 6,
         "vibes": 7,
-        "activities": 5,
-        "total": 14
+        "activities": 6,
+        "total": 19
       },
       {
-        "name": "Indiana Dunes",
-        "state": "IN",
-        "visited": "8/29/2021",
-        "visuals": 4,
-        "vibes": 5,
-        "activities": 4,
-        "total": 13
+        "name": "New River Gorge",
+        "state": "WV",
+        "visited": "9/13/2026",
+        "visuals": 8,
+        "vibes": 8,
+        "activities": 6,
+        "total": 22
       },
       {
-        "name": "Hot Springs",
-        "state": "AR",
-        "visited": "12/16/2025",
-        "visuals": 3,
-        "vibes": 5,
-        "activities": 5,
-        "total": 13
-      },
-      {
-        "name": "Wind Cave",
-        "state": "SD",
-        "visited": "8/7/2023",
-        "visuals": 5,
-        "vibes": 4,
-        "activities": 3,
-        "total": 12
-      },
-      {
-        "name": "Pinnacles",
-        "state": "CA",
-        "visited": "6/8/2022",
-        "visuals": 4,
-        "vibes": 2,
-        "activities": 5,
-        "total": 11
-      },
-      {
-        "name": "Gateway Arch",
-        "state": "MO",
-        "visited": "9/19/2021",
-        "visuals": 1,
-        "vibes": 5,
-        "activities": 4,
-        "total": 10
-      },
-      {
-        "name": "Congaree",
-        "state": "SC",
-        "visited": "9/17/2025",
-        "visuals": 2,
-        "vibes": 4,
-        "activities": 4,
-        "total": 10
-      },
-      {
-        "name": "Channel Islands",
-        "state": "CA",
-        "visited": "6/9/2022",
-        "boat": true,
-        "visuals": 3,
-        "vibes": 4,
-        "activities": 2,
-        "total": 9
+        "name": "North Cascades",
+        "state": "WA",
+        "visited": "10/5/2026",
+        "visuals": 10,
+        "vibes": 8,
+        "activities": 8,
+        "total": 26
       },
       {
         "name": "Chiricahua",
