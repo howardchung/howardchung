@@ -22,14 +22,14 @@ function useFetch<T>(url: string) {
   return data;
 }
 
-const colors = [
-  "tag-primary",
-  "tag-link",
-  "tag-info",
-  "tag-warning",
-  "tag-danger",
-  "tag-success",
-  "tag-dark",
+const BADGE_VARIANTS = [
+  "badge-teal",
+  "badge-indigo",
+  "badge-sky",
+  "badge-amber",
+  "badge-rose",
+  "badge-emerald",
+  "badge-violet",
 ];
 
 const SocialIcon = ({ name }: { name: string }) => {
@@ -164,7 +164,7 @@ const App = () => {
   let i = 0;
   for (let language of languages) {
     if (language) {
-      colorMap.set(language, colors[i % colors.length]);
+      colorMap.set(language, BADGE_VARIANTS[i % BADGE_VARIANTS.length]);
       i += 1;
     }
   }
@@ -216,7 +216,7 @@ const App = () => {
       : []),
   ];
   tripYears.forEach((year, idx) => {
-    yearColorMap.set(year, colors[idx % colors.length]);
+    yearColorMap.set(year, BADGE_VARIANTS[idx % BADGE_VARIANTS.length]);
   });
   const json = {
     full_name: data.full_name,
@@ -234,12 +234,17 @@ const App = () => {
     activities: data.activities,
     skills: data.skills,
   };
+  const visibleProjects = githubRepos.filter(
+    (repo: ProjectRepo) => repo.homepage && !repo.fork,
+  );
   return (
-    <div className="columns">
-      <div className="column">
-        <div className="section-block">
-          <p className="title">{data.full_name}</p>
-          <p className="subtitle">{data.occupation}</p>
+    <main className="app-shell">
+      <div className="app-column">
+        <section className="profile-card">
+          <div className="profile-header">
+            <h1 className="profile-name">{data.full_name}</h1>
+            <p className="profile-occupation">{data.occupation}</p>
+          </div>
           <div className="social-links">
             {data.links.map((l: any) => (
               <a
@@ -255,76 +260,128 @@ const App = () => {
               </a>
             ))}
           </div>
-          <figure>
-            <img
-              alt="howard"
-              src="./profile.jpg"
-              className="profile-image"
-            />
+          <figure className="profile-figure">
+            <div className="profile-image-frame">
+              <img
+                alt="howard"
+                src="./profile.jpg"
+                className="profile-image"
+              />
+            </div>
+            {data.caption && (
+              <figcaption className="profile-caption">{data.caption}</figcaption>
+            )}
           </figure>
-          <div className="profile-caption">{data.caption}</div>
-          <pre className="bio-text">{data.bio}</pre>
-        </div>
-        <div className="section-block">
-          <p className="title">{data.json.title}</p>
-          <p className="subtitle">{data.json.subtitle}</p>
-          <div>
-            <pre>{JSON.stringify(json, null, 2)}</pre>
+          <p className="bio-text">{data.bio}</p>
+        </section>
+
+        <section className="section-panel">
+          <div className="section-header">
+            <h2 className="section-title">{data.json.title}</h2>
+            <p className="section-subtitle">{data.json.subtitle}</p>
           </div>
-        </div>
+          <div className="code-card">
+            <div className="code-card-bar">
+              <div className="code-card-dots" aria-hidden="true">
+                <span className="code-card-dot" />
+                <span className="code-card-dot" />
+                <span className="code-card-dot" />
+              </div>
+              <span className="code-card-filename">howard.json</span>
+            </div>
+            <pre className="code-block">{JSON.stringify(json, null, 2)}</pre>
+          </div>
+        </section>
       </div>
-      <div className="column">
-        <div className="section-block">
-          <p className="title">{data.projects.title}</p>
-          <p className="subtitle">{data.projects.subtitle}</p>
+
+      <div className="app-column">
+        <section className="section-panel">
+          <div className="section-header">
+            <div className="section-title-row">
+              <h2 className="section-title">{data.projects.title}</h2>
+              <span className="section-count">{visibleProjects.length}</span>
+            </div>
+            <p className="section-subtitle">{data.projects.subtitle}</p>
+          </div>
           <div className="card-stack">
-            {githubRepos
-              .filter((repo: ProjectRepo) => repo.homepage && !repo.fork)
-              .map((repo: ProjectRepo) => {
-                return (
-                  <div
-                    key={repo.id}
-                    className="project-card"
-                    style={{
-                      backgroundImage: `url(${repo.full_name.replace("/", "_")}.png)`,
-                    }}
+            {visibleProjects.map((repo: ProjectRepo) => {
+              const title =
+                (repo.description?.includes(":") &&
+                  repo.description?.split(":")[0]) ||
+                (repo.full_name.startsWith("odota")
+                  ? repo.full_name
+                  : repo.name);
+              const description =
+                repo.description?.split(":")[1]?.trim() || repo.description;
+              return (
+                <article key={repo.id} className="project-card">
+                  <a
+                    href={repo.homepage ?? ""}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="project-preview-link"
+                    aria-label={title}
                   >
-                    <div className="project-overlay">
-                      <div className="project-header">
-                        <a href={repo?.homepage ?? ""}>
-                          {(repo.description?.includes(":") &&
-                            repo.description?.split(":")[0]) ||
-                            (repo.full_name.startsWith("odota") ? repo.full_name : repo.name)}
-                        </a>
-                        <span>({new Date(repo.created_at).getFullYear()})</span>
+                    <div
+                      className="project-preview-image"
+                      style={{
+                        backgroundImage: `url(${repo.full_name.replace("/", "_")}.png)`,
+                      }}
+                    />
+                  </a>
+                  <div className="project-body">
+                    <div className="project-header">
+                      <a
+                        href={repo.homepage ?? ""}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-title"
+                      >
+                        {title}
+                      </a>
+                      <span className="project-year">
+                        {new Date(repo.created_at).getFullYear()}
+                      </span>
+                      <div className="project-meta">
                         {repo.language && (
                           <span
-                            className={`tag ${colorMap.get(repo.language ?? "")}`}
+                            className={`badge ${colorMap.get(repo.language ?? "")}`}
                           >
                             {repo.language}
                           </span>
                         )}
-                        <span className="tag tag-dark">
-                          <a href={repo.html_url} target="_blank" rel="noreferrer">
-                            ★{repo?.stargazers_count}
+                        <span className="badge badge-neutral">
+                          <a
+                            href={repo.html_url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            ★ {repo.stargazers_count}
                           </a>
                         </span>
                       </div>
-                      <div className="project-description">
-                        {repo.description?.split(":")[1] || repo.description}
-                      </div>
                     </div>
+                    {description && (
+                      <p className="project-description">{description}</p>
+                    )}
                   </div>
-                );
-              })}
+                </article>
+              );
+            })}
           </div>
-        </div>
+        </section>
       </div>
+
       {data.trips && (
-        <div className="column">
-          <div className="section-block">
-            <p className="title">{data.trips.title}</p>
-            <p className="subtitle">{data.trips.subtitle}</p>
+        <div className="app-column">
+          <section className="section-panel">
+            <div className="section-header">
+              <div className="section-title-row">
+                <h2 className="section-title">{data.trips.title}</h2>
+                <span className="section-count">{trips.length}</span>
+              </div>
+              <p className="section-subtitle">{data.trips.subtitle}</p>
+            </div>
             {tripStats.length > 0 && (
               <div
                 className="trip-stats"
@@ -344,45 +401,56 @@ const App = () => {
             <div className="card-stack">
               {trips.map((trip) => {
                 return (
-                  <div
+                  <article
                     key={`${trip.name}-${trip.start}`}
                     className="trip-card"
                   >
                     {trip.image && (
-                      <div
-                        className="trip-card-image"
-                        style={{
-                          backgroundImage: `url(${trip.image})`,
-                        }}
-                      />
+                      <div className="trip-card-media">
+                        <div
+                          className="trip-card-image"
+                          style={{
+                            backgroundImage: `url(${trip.image})`,
+                          }}
+                        />
+                      </div>
                     )}
                     <div className="trip-card-body">
                       <div className="trip-card-header">
                         {trip.url ? (
-                          <a href={trip.url} target="_blank" rel="noreferrer">
+                          <a
+                            href={trip.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="trip-card-title"
+                          >
                             {trip.name}
                           </a>
                         ) : (
-                          <strong>{trip.name}</strong>
+                          <strong className="trip-card-title">
+                            {trip.name}
+                          </strong>
                         )}
-                        <span className={`tag ${yearColorMap.get(getTripYear(trip))}`}>
+                        <span
+                          className={`badge ${yearColorMap.get(getTripYear(trip))}`}
+                        >
                           {formatTripDate(trip)}
                         </span>
                       </div>
                       {trip.description && (
-                        <div className="trip-card-description">
+                        <p className="trip-card-description">
                           {trip.description}
-                        </div>
+                        </p>
                       )}
                     </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
-          </div>
+          </section>
         </div>
       )}
-    </div>
+    </main>
   );
 };
 

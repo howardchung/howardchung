@@ -120,17 +120,10 @@ export const CountriesMap: React.FC<{
   );
 
   return (
-    <div
-      style={{
-        backgroundColor: "black",
-        borderRadius: "4px",
-        padding: "8px",
-        marginBottom: "12px",
-      }}
-    >
+    <div className="map-card">
       <svg
         viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
-        style={{ width: "100%", height: "auto", display: "block" }}
+        className="map-svg"
         role="img"
         aria-label="World map of visited countries"
       >
@@ -139,22 +132,18 @@ export const CountriesMap: React.FC<{
           const match = visitedByGeoName.get(geoName);
           const isHovered = hovered?.name === (match?.name ?? geoName);
           const d = pathGenerator(country) ?? "";
+          const className = [
+            "map-country",
+            match ? "is-visited" : "",
+            isHovered ? "is-hovered" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
           return (
             <path
               key={`${country.id ?? geoName}-${idx}`}
               d={d}
-              fill={
-                match
-                  ? isHovered
-                    ? "#36f5d6"
-                    : "#00d1b2"
-                  : isHovered
-                    ? "#3a414d"
-                    : "#242933"
-              }
-              stroke="#0d1015"
-              strokeWidth={0.5}
-              style={{ cursor: "pointer", transition: "fill 120ms ease" }}
+              className={className}
               onMouseEnter={() =>
                 setHovered({
                   name: match?.name ?? geoName,
@@ -176,10 +165,7 @@ export const CountriesMap: React.FC<{
               cx={coords[0]}
               cy={coords[1]}
               r={isHovered ? 4.5 : 3.2}
-              fill={isHovered ? "#36f5d6" : "#00d1b2"}
-              stroke="#0d1015"
-              strokeWidth={0.75}
-              style={{ cursor: "pointer", transition: "r 120ms ease" }}
+              className={`map-microstate${isHovered ? " is-hovered" : ""}`}
               onMouseEnter={() =>
                 setHovered({
                   name: c.name,
@@ -192,15 +178,7 @@ export const CountriesMap: React.FC<{
           );
         })}
       </svg>
-      <div
-        style={{
-          fontSize: "0.75rem",
-          opacity: 0.8,
-          marginTop: "4px",
-          minHeight: "1.2em",
-          textAlign: "center",
-        }}
-      >
+      <div className="map-status">
         {hovered ? (
           <span>
             <strong>{hovered.name}</strong>
@@ -216,30 +194,12 @@ export const CountriesMap: React.FC<{
         )}
       </div>
       {visitedCountries.length > 0 && (
-        <div
-          style={{
-            marginTop: "8px",
-            borderTop: "1px solid #242933",
-            paddingTop: "6px",
-          }}
-        >
+        <div className="map-table-section">
           <button
             type="button"
             aria-expanded={isTableExpanded}
             onClick={() => setIsTableExpanded((prev) => !prev)}
-            style={{
-              width: "100%",
-              background: "transparent",
-              border: "none",
-              color: "inherit",
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "4px 6px",
-              fontSize: "0.8rem",
-              opacity: 0.85,
-            }}
+            className="map-toggle-btn"
           >
             <span>
               {isTableExpanded ? "Hide" : "Show"} visited countries (
@@ -255,37 +215,19 @@ export const CountriesMap: React.FC<{
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              style={{
-                transform: isTableExpanded ? "rotate(180deg)" : "rotate(0deg)",
-                transition: "transform 150ms ease",
-              }}
+              className={`map-toggle-chevron${isTableExpanded ? " is-expanded" : ""}`}
             >
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
           {isTableExpanded && (
-            <div style={{ marginTop: "6px", overflowX: "auto" }}>
+            <div className="countries-table-wrap">
               <table className="countries-table">
                 <thead>
                   <tr>
-                    <th
-                      style={{
-                        borderColor: "#242933",
-                        width: "1%",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      #
-                    </th>
-                    <th style={{ borderColor: "#242933" }}>Country</th>
-                    <th
-                      style={{
-                        borderColor: "#242933",
-                        textAlign: "right",
-                      }}
-                    >
-                      Date Visited
-                    </th>
+                    <th className="countries-col-index">#</th>
+                    <th>Country</th>
+                    <th className="countries-col-date">Date Visited</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -294,6 +236,7 @@ export const CountriesMap: React.FC<{
                     return (
                       <tr
                         key={`${c.name}-${c.visited}`}
+                        className={isHovered ? "is-hovered" : undefined}
                         onMouseEnter={() =>
                           setHovered({
                             name: c.name,
@@ -302,39 +245,15 @@ export const CountriesMap: React.FC<{
                           })
                         }
                         onMouseLeave={() => setHovered(null)}
-                        style={{
-                          backgroundColor: isHovered
-                            ? "rgba(0, 209, 178, 0.12)"
-                            : "transparent",
-                          transition: "background-color 120ms ease",
-                        }}
                       >
-                        <td
-                          style={{
-                            borderColor: "#1a1f27",
-                            opacity: 0.65,
-                            fontVariantNumeric: "tabular-nums",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {idx + 1}
-                        </td>
-                        <td style={{ borderColor: "#1a1f27" }}>
+                        <td className="countries-col-index">{idx + 1}</td>
+                        <td>
                           {c.name}
                           {c.note && (
-                            <span style={{ opacity: 0.65 }}> ({c.note})</span>
+                            <span className="countries-note"> ({c.note})</span>
                           )}
                         </td>
-                        <td
-                          style={{
-                            borderColor: "#1a1f27",
-                            textAlign: "right",
-                            fontVariantNumeric: "tabular-nums",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {c.visited}
-                        </td>
+                        <td className="countries-col-date">{c.visited}</td>
                       </tr>
                     );
                   })}
