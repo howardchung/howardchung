@@ -361,7 +361,7 @@
         "full_name": "howardchung/trips",
         "html_url": "https://github.com/howardchung/trips",
         "homepage": "https://trips.howardchung.net",
-        "description": "Where In The World Was Howard Chung?",
+        "description": "Where In The World Was Howard Chung?: An interactive explorer of 15 years of Google Timeline data",
         "fork": false,
         "created_at": "2026-12-18T10:30:50Z",
         "language": "TypeScript",

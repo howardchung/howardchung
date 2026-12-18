@@ -138,12 +138,23 @@ type Trip = {
 const getTripYear = (trip: Trip): number => Number(trip.start.slice(0, 4));
 
 const formatTripDate = (trip: Trip): string => {
-  const [year, month] = trip.start.split("-");
+  const [year, month, day] = trip.start.split("-");
   const monthNum = Number(month);
   if (monthNum >= 1 && monthNum <= 12) {
+    const dayNum = Number(day);
+    if (day && dayNum >= 1 && dayNum <= 31) {
+      return `${MONTHS[monthNum - 1]} ${dayNum}, ${year}`;
+    }
     return `${MONTHS[monthNum - 1]} ${year}`;
   }
   return year;
+};
+
+const formatTripDuration = (trip: Trip): string | null => {
+  if (typeof trip.duration_days !== "number" || trip.duration_days <= 0) {
+    return null;
+  }
+  return `${trip.duration_days} ${trip.duration_days === 1 ? "day" : "days"}`;
 };
 
 const isDevProject = (url: string | null) => url?.startsWith("https://www.npmjs.com") || url?.startsWith("https://github.com");
@@ -431,11 +442,18 @@ const App = () => {
                             {trip.name}
                           </strong>
                         )}
-                        <span
-                          className={`badge ${yearColorMap.get(getTripYear(trip))}`}
-                        >
-                          {formatTripDate(trip)}
-                        </span>
+                        <div className="trip-card-meta">
+                          <span
+                            className={`badge ${yearColorMap.get(getTripYear(trip))}`}
+                          >
+                            {formatTripDate(trip)}
+                          </span>
+                          {formatTripDuration(trip) && (
+                            <span className="badge badge-neutral">
+                              {formatTripDuration(trip)}
+                            </span>
+                          )}
+                        </div>
                       </div>
                       {trip.description && (
                         <p className="trip-card-description">

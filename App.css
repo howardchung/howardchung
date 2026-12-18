@@ -827,6 +827,14 @@ figure {
   color: var(--text-strong);
 }
 
+.trip-card-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: auto;
+}
+
 a.trip-card-title:hover {
   color: var(--link-hover);
 }
