@@ -507,18 +507,20 @@
       },
       {
         "name": "The Bahamas/Southern Parks",
-        "start": "2025-12",
-        "description": "A few days in Nassau, Bahamas spent amongst a trip to Mammoth Cave and Hot Springs NPs."
+        "start": "2025-12-15",
+        "duration_days": 8,
+        "description": "A few days in the Bahamas spent amongst a trip to Mammoth Cave and Hot Springs NPs."
       },
       {
         "name": "Iceland/Scotland",
         "start": "2025-09-28",
         "duration_days": 15,
-        "description": "Exploring Iceland (Reykjavik, the Snæfellsnes peninsula, the north, Vestmannaeyjar) and the UK (the Scottish Highlands — Fort William, Inverness, Skye, and London by the Caledonian Sleeper)."
+        "description": "Driving around Iceland on the Ring Road and the UK (the Scottish Highlands, Inverness, Skye, and London via the Caledonian Sleeper)."
       },
       {
         "name": "The Southeast Parks",
-        "start": "2025-09",
+        "start": "2025-09-13",
+        "duration_days": 7,
         "description": "Visiting Charleston, Asheville, and national parks in the Southeast: Congaree and Great Smoky Mountains."
       },
       {
@@ -543,7 +545,7 @@
         "name": "South Korea",
         "start": "2024-05-02",
         "duration_days": 11,
-        "description": "Trip to South Korea: Seoul, Busan, and Jeju Island."
+        "description": "Trip to South Korea: Seoul, Busan, and Jeju."
       },
       {
         "name": "Florida Parks",
@@ -558,16 +560,10 @@
         "description": "14 national parks across Nevada, Arizona, New Mexico (Carlsbad, Roswell), Texas, Colorado, the Dakotas, and Montana"
       },
       {
-        "name": "Mardi Gras",
-        "start": "2023-02-16",
-        "duration_days": 7,
-        "description": "Smokestack team trip to New Orleans for Mardi Gras."
-      },
-      {
         "name": "Hawaii: The Big Island",
         "start": "2023-01-18",
         "duration_days": 4,
-        "description": "Island trip to the Big Island of Hawaii, including Hawaii Volcanoes NP."
+        "description": "Trip to the Big Island of Hawaii and Hawaii Volcanoes NP."
       },
       {
         "name": "West Coast Down the 101",
