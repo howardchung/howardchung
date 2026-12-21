@@ -1,14 +1,12 @@
 import fs from "node:fs";
 
-const WORKER_URL = "https://googlesheet.howardzchung.workers.dev/?url=";
-
 const SHEETS = {
   countries:
-    "https://sheets.googleapis.com/v4/spreadsheets/1ncCZhTWHoeNNTK_4Jq_G_KOEKBfpNY6uMEAFO9MoAJ0/values/Sheet1",
+    "https://docs.google.com/spreadsheets/d/1ncCZhTWHoeNNTK_4Jq_G_KOEKBfpNY6uMEAFO9MoAJ0/export?format=csv&gid=0",
   parks:
-    "https://sheets.googleapis.com/v4/spreadsheets/1KJfvp8HqppUxf-TwxMDq-PzeWU3m0rJvNiMSbtBwe5k/values/Parks",
+    "https://docs.google.com/spreadsheets/d/1KJfvp8HqppUxf-TwxMDq-PzeWU3m0rJvNiMSbtBwe5k/export?format=csv&gid=1731024116",
   states:
-    "https://sheets.googleapis.com/v4/spreadsheets/1RhitMMsitwQvPf3mcYvHHXmQLV0he6UknxNsh7JK23o/values/Sheet1",
+    "https://docs.google.com/spreadsheets/d/1RhitMMsitwQvPf3mcYvHHXmQLV0he6UknxNsh7JK23o/export?format=csv&gid=0",
 };
 
 const GITHUB_USERS = ["howardchung", "odota"];
@@ -57,19 +55,54 @@ async function fetchGitHubRepos(user: string): Promise<GitHubRepo[]> {
   }));
 }
 
-async function fetchSheetValues(name: string, apiUrl: string): Promise<string[][]> {
-  const resp = await fetch(`${WORKER_URL}${apiUrl}`);
+function parseCsv(text: string): string[][] {
+  const input = text.replace(/^\uFEFF/, "");
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (input[i + 1] === '"') {
+          field += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\r" || ch === "\n") {
+      if (ch === "\r" && input[i + 1] === "\n") i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += ch;
+    }
+  }
+  if (field !== "" || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+async function fetchSheetValues(name: string, csvUrl: string): Promise<string[][]> {
+  const resp = await fetch(csvUrl);
   if (!resp.ok) {
     throw new Error(`Failed to fetch ${name} sheet (HTTP ${resp.status})`);
   }
-  const json = await resp.json();
-  if (json.error) {
-    throw new Error(`Google Sheets error for ${name}: ${json.error.message}`);
-  }
-  if (!Array.isArray(json.values)) {
-    throw new Error(`Unexpected response format for ${name}`);
-  }
-  return json.values;
+  return parseCsv(await resp.text());
 }
 
 const [countryRows, parkRows, stateRows, ...repoLists] = await Promise.all([
