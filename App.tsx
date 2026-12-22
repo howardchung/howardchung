@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
 import { CountriesMap, type CountryVisit } from "./CountriesMap";
+import { TripMap, type TripTrackSegment } from "./TripMap";
 
 function useFetch<T>(url: string) {
   const [data, setData] = useState<T | null>(null);
@@ -129,10 +130,13 @@ type ProjectRepo = {
 type Trip = {
   name: string;
   start: string;
+  end?: string;
   duration_days?: number;
+  distance_miles?: number;
   description?: string;
   url?: string;
   image?: string;
+  track?: TripTrackSegment[];
 };
 
 const getTripYear = (trip: Trip): number => Number(trip.start.slice(0, 4));
@@ -155,6 +159,13 @@ const formatTripDuration = (trip: Trip): string | null => {
     return null;
   }
   return `${trip.duration_days} ${trip.duration_days === 1 ? "day" : "days"}`;
+};
+
+const formatTripDistance = (trip: Trip): string | null => {
+  if (typeof trip.distance_miles !== "number" || trip.distance_miles <= 0) {
+    return null;
+  }
+  return `${trip.distance_miles.toLocaleString()} mi`;
 };
 
 const isDevProject = (url: string | null) => url?.startsWith("https://www.npmjs.com") || url?.startsWith("https://github.com");
@@ -416,15 +427,19 @@ const App = () => {
                     key={`${trip.name}-${trip.start}`}
                     className="trip-card"
                   >
-                    {trip.image && (
-                      <div className="trip-card-media">
-                        <div
-                          className="trip-card-image"
-                          style={{
-                            backgroundImage: `url(${trip.image})`,
-                          }}
-                        />
-                      </div>
+                    {trip.track && trip.track.length > 0 ? (
+                      <TripMap track={trip.track} name={trip.name} />
+                    ) : (
+                      trip.image && (
+                        <div className="trip-card-media">
+                          <div
+                            className="trip-card-image"
+                            style={{
+                              backgroundImage: `url(${trip.image})`,
+                            }}
+                          />
+                        </div>
+                      )
                     )}
                     <div className="trip-card-body">
                       <div className="trip-card-header">
@@ -451,6 +466,11 @@ const App = () => {
                           {formatTripDuration(trip) && (
                             <span className="badge badge-neutral">
                               {formatTripDuration(trip)}
+                            </span>
+                          )}
+                          {formatTripDistance(trip) && (
+                            <span className="badge badge-neutral">
+                              {formatTripDistance(trip)}
                             </span>
                           )}
                         </div>
