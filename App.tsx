@@ -137,6 +137,7 @@ type Trip = {
   url?: string;
   image?: string;
   track?: TripTrackSegment[];
+  stops?: [number, number][];
 };
 
 const getTripYear = (trip: Trip): number => Number(trip.start.slice(0, 4));
@@ -428,7 +429,11 @@ const App = () => {
                     className="trip-card"
                   >
                     {trip.track && trip.track.length > 0 ? (
-                      <TripMap track={trip.track} name={trip.name} />
+                      <TripMap
+                        track={trip.track}
+                        stops={trip.stops}
+                        name={trip.name}
+                      />
                     ) : (
                       trip.image && (
                         <div className="trip-card-media">

@@ -843,6 +843,16 @@ figure {
   vector-effect: non-scaling-stroke;
 }
 
+.trip-map-stop-halo {
+  fill: rgba(251, 191, 36, 0.24);
+}
+
+.trip-map-stop-dot {
+  fill: #fbbf24;
+  stroke: var(--surface-code);
+  stroke-width: 1.4;
+}
+
 .trip-map-origin {
   fill: #f8fafc;
   stroke: var(--surface-code);

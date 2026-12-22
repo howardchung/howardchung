@@ -62,6 +62,7 @@ type EnrichedTrip = {
   url?: string;
   image?: string;
   track?: TrackSegment[];
+  stops?: LngLat[];
 };
 
 type RawVisit = {
@@ -186,6 +187,14 @@ async function fetchSheetValues(
 }
 
 async function fetchTripAnnotations(): Promise<TripAnnotation[]> {
+  if (
+    process.argv.includes("--local") &&
+    fs.existsSync(LOCAL_TRIPS_ANNOTATIONS_PATH)
+  ) {
+    return JSON.parse(
+      fs.readFileSync(LOCAL_TRIPS_ANNOTATIONS_PATH, "utf8"),
+    ) as TripAnnotation[];
+  }
   const resp = await fetch(TRIPS_ANNOTATIONS_URL, {
     headers: { "User-Agent": "howardchung-site-import" },
   }).catch(() => null);
@@ -532,6 +541,57 @@ function buildTripTrack(
   return timedSegments.map((t) => t.seg);
 }
 
+function extractTripStops(tripEvents: TimelineEvent[]): LngLat[] {
+  // Collect away-from-home visits weighted by dwell duration, plus flight arrival endpoints
+  const candidates: { lat: number; lng: number; weight: number; ms: number }[] =
+    [];
+  let maxDistFromHomeKm = 0;
+
+  for (const ev of tripEvents) {
+    if (ev.kind === "visit" && ev.distFromHomeKm >= 60) {
+      const dwellMin = Math.max(0, (ev.endMs - ev.startMs) / 60_000);
+      maxDistFromHomeKm = Math.max(maxDistFromHomeKm, ev.distFromHomeKm);
+      if (dwellMin >= 20) {
+        candidates.push({
+          lat: ev.lat,
+          lng: ev.lng,
+          weight: dwellMin,
+          ms: ev.startMs,
+        });
+      }
+    } else if (ev.kind === "activity" && ev.isFlight) {
+      if (ev.distFromHomeEndKm >= 60) {
+        maxDistFromHomeKm = Math.max(maxDistFromHomeKm, ev.distFromHomeEndKm);
+        candidates.push({
+          lat: ev.endLat,
+          lng: ev.endLng,
+          weight: 180, // Ensure every flown destination is represented
+          ms: ev.endMs,
+        });
+      }
+    }
+  }
+
+  if (candidates.length === 0) return [];
+
+  // Cluster by dwell-weight priority with adaptive radius scaled to trip extent
+  const clusterRadiusKm = Math.max(40, Math.min(220, maxDistFromHomeKm * 0.035));
+  const byWeight = [...candidates].sort((a, b) => b.weight - a.weight);
+  const picked: typeof candidates = [];
+
+  for (const c of byWeight) {
+    const tooClose = picked.some(
+      (p) => haversineKm(p.lat, p.lng, c.lat, c.lng) < clusterRadiusKm,
+    );
+    if (!tooClose) {
+      picked.push(c);
+    }
+  }
+
+  picked.sort((a, b) => a.ms - b.ms);
+  return picked.map((p) => toLngLat(p.lat, p.lng));
+}
+
 function enrichTripsFromTimeline(
   annotations: TripAnnotation[],
   rawTimeline: any,
@@ -716,6 +776,7 @@ function enrichTripsFromTimeline(
         (p) => p.ms >= first.startMs && p.ms <= last.endMs,
       );
       const track = buildTripTrack(tripEvents, tripPathPoints);
+      const stops = extractTripStops(tripEvents);
 
       return {
         ...trip,
@@ -724,6 +785,7 @@ function enrichTripsFromTimeline(
         duration_days: durationDays,
         distance_miles: distanceMiles,
         track,
+        stops,
       };
     });
 }

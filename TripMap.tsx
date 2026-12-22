@@ -74,9 +74,11 @@ function computeProjectionRotateLng(points: [number, number][]): number {
 
 export const TripMap: React.FC<{
   track: TripTrackSegment[];
+  stops?: [number, number][];
   name: string;
-}> = ({ track, name }) => {
-  const { landPath, groundPaths, flightPaths, originPoint } = useMemo(() => {
+}> = ({ track, stops, name }) => {
+  const { landPath, groundPaths, flightPaths, originPoint, stopPoints } =
+    useMemo(() => {
     const allPoints = track.flatMap((seg) => seg.points);
     const rotateLng = computeProjectionRotateLng(allPoints);
 
@@ -136,13 +138,30 @@ export const TripMap: React.FC<{
     const firstPt = allPoints[0];
     const origin = firstPt ? proj(firstPt) : null;
 
+    // Project stop markers and suppress visual overlaps within 8px
+    const projectedStops: [number, number][] = [];
+    for (const s of stops ?? []) {
+      const pt = proj(s);
+      if (!pt) continue;
+      if (origin && Math.hypot(pt[0] - origin[0], pt[1] - origin[1]) < 9) {
+        continue;
+      }
+      const overlaps = projectedStops.some(
+        (p) => Math.hypot(pt[0] - p[0], pt[1] - p[1]) < 8,
+      );
+      if (!overlaps) {
+        projectedStops.push(pt);
+      }
+    }
+
     return {
       landPath: land ?? "",
       groundPaths: ground,
       flightPaths: flights,
       originPoint: origin,
+      stopPoints: projectedStops,
     };
-  }, [track]);
+  }, [track, stops]);
 
   return (
     <div className="trip-card-map">
@@ -159,11 +178,17 @@ export const TripMap: React.FC<{
         {groundPaths.map((d, idx) => (
           <path key={`g-${idx}`} d={d} className="trip-map-ground" />
         ))}
+        {stopPoints.map(([cx, cy], idx) => (
+          <g key={`s-${idx}`} className="trip-map-stop">
+            <circle cx={cx} cy={cy} r={6.5} className="trip-map-stop-halo" />
+            <circle cx={cx} cy={cy} r={3.2} className="trip-map-stop-dot" />
+          </g>
+        ))}
         {originPoint && (
           <circle
             cx={originPoint[0]}
             cy={originPoint[1]}
-            r={3}
+            r={3.5}
             className="trip-map-origin"
           />
         )}
